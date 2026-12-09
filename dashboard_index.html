@@ -1,0 +1,3741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daylight-porcelain">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRM Bill Now Validation & Account 360° Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    /* ============================================================
+       10 CURATED THEMES ACROSS ALL SHADE RANGES
+       ============================================================ */
+    :root,
+    [data-theme="midnight-slate"] {
+      --bg: #070d19;
+      --bg-gradient: radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.18), transparent 42%),
+                     radial-gradient(circle at 88% 88%, rgba(99, 102, 241, 0.14), transparent 42%);
+      --panel: rgba(22, 33, 52, 0.78);
+      --panel-solid: #162134;
+      --surface-2: rgba(11, 18, 32, 0.75);
+      --terminal-bg: #050912;
+      --terminal-text: #cbd5e1;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --specular: rgba(255, 255, 255, 0.06);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-glow: rgba(59, 130, 246, 0.34);
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.16);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --info-purple: #c084fc;
+      --info-purple-bg: rgba(168, 85, 247, 0.18);
+      --shadow: 0 14px 36px rgba(2, 6, 23, 0.5);
+      --color-scheme: dark;
+    }
+
+    [data-theme="obsidian-gold"] {
+      --bg: #070709;
+      --bg-gradient: radial-gradient(circle at 18% 0%, rgba(234, 179, 8, 0.16), transparent 44%),
+                     radial-gradient(circle at 82% 100%, rgba(217, 119, 6, 0.12), transparent 44%);
+      --panel: rgba(22, 22, 26, 0.84);
+      --panel-solid: #16161a;
+      --surface-2: rgba(12, 12, 15, 0.82);
+      --terminal-bg: #040406;
+      --terminal-text: #e4e4e7;
+      --border: rgba(234, 179, 8, 0.2);
+      --border-strong: rgba(234, 179, 8, 0.35);
+      --specular: rgba(255, 245, 200, 0.06);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --primary: #eab308;
+      --primary-hover: #ca8a04;
+      --primary-glow: rgba(234, 179, 8, 0.32);
+      --accent-soft: rgba(234, 179, 8, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --warn: #f97316;
+      --warn-bg: rgba(249, 115, 22, 0.18);
+      --info-purple: #c084fc;
+      --info-purple-bg: rgba(168, 85, 247, 0.18);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      --color-scheme: dark;
+    }
+
+    [data-theme="cyber-aurora"] {
+      --bg: #051016;
+      --bg-gradient: radial-gradient(circle at 10% 15%, rgba(6, 182, 212, 0.2), transparent 42%),
+                     radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.16), transparent 42%);
+      --panel: rgba(12, 31, 42, 0.82);
+      --panel-solid: #0c1f2a;
+      --surface-2: rgba(7, 21, 29, 0.8);
+      --terminal-bg: #030b10;
+      --terminal-text: #cffafe;
+      --border: rgba(34, 211, 238, 0.22);
+      --border-strong: rgba(34, 211, 238, 0.38);
+      --specular: rgba(207, 250, 254, 0.06);
+      --text: #ecfeff;
+      --muted: #7dd3fc;
+      --primary: #06b6d4;
+      --primary-hover: #0891b2;
+      --primary-glow: rgba(6, 182, 212, 0.34);
+      --accent-soft: rgba(6, 182, 212, 0.15);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.18);
+      --danger: #fb7185;
+      --danger-bg: rgba(251, 113, 133, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.18);
+      --info-purple: #c084fc;
+      --info-purple-bg: rgba(168, 85, 247, 0.18);
+      --shadow: 0 14px 36px rgba(2, 12, 18, 0.6);
+      --color-scheme: dark;
+    }
+
+    [data-theme="royal-amethyst"] {
+      --bg: #0f091a;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.2), transparent 44%),
+                     radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.15), transparent 44%);
+      --panel: rgba(31, 19, 51, 0.82);
+      --panel-solid: #1f1333;
+      --surface-2: rgba(20, 12, 34, 0.8);
+      --terminal-bg: #090510;
+      --terminal-text: #e9d5ff;
+      --border: rgba(192, 132, 252, 0.22);
+      --border-strong: rgba(192, 132, 252, 0.38);
+      --specular: rgba(243, 232, 255, 0.06);
+      --text: #faf5ff;
+      --muted: #c4b5fd;
+      --primary: #a855f7;
+      --primary-hover: #9333ea;
+      --primary-glow: rgba(168, 85, 247, 0.35);
+      --accent-soft: rgba(168, 85, 247, 0.16);
+      --success: #2dd4bf;
+      --success-bg: rgba(45, 212, 191, 0.16);
+      --danger: #fb7185;
+      --danger-bg: rgba(251, 113, 133, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.18);
+      --info-purple: #f472b6;
+      --info-purple-bg: rgba(244, 114, 182, 0.18);
+      --shadow: 0 14px 36px rgba(10, 4, 20, 0.6);
+      --color-scheme: dark;
+    }
+
+    [data-theme="emerald-forest"] {
+      --bg: #06120d;
+      --bg-gradient: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.18), transparent 44%),
+                     radial-gradient(circle at 80% 90%, rgba(132, 204, 22, 0.12), transparent 44%);
+      --panel: rgba(15, 34, 26, 0.84);
+      --panel-solid: #0f221a;
+      --surface-2: rgba(9, 23, 17, 0.8);
+      --terminal-bg: #040b08;
+      --terminal-text: #d1fae5;
+      --border: rgba(52, 211, 153, 0.2);
+      --border-strong: rgba(52, 211, 153, 0.35);
+      --specular: rgba(209, 250, 229, 0.06);
+      --text: #ecfdf5;
+      --muted: #6ee7b7;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-glow: rgba(16, 185, 129, 0.32);
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.16);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.18);
+      --warn: #facc15;
+      --warn-bg: rgba(250, 204, 21, 0.18);
+      --info-purple: #c084fc;
+      --info-purple-bg: rgba(168, 85, 247, 0.18);
+      --shadow: 0 14px 36px rgba(3, 12, 8, 0.6);
+      --color-scheme: dark;
+    }
+
+    [data-theme="crimson-ember"] {
+      --bg: #13090b;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(244, 63, 94, 0.18), transparent 44%),
+                     radial-gradient(circle at 85% 85%, rgba(249, 115, 22, 0.14), transparent 44%);
+      --panel: rgba(36, 17, 21, 0.84);
+      --panel-solid: #241115;
+      --surface-2: rgba(24, 11, 14, 0.8);
+      --terminal-bg: #0c0507;
+      --terminal-text: #ffe4e6;
+      --border: rgba(251, 113, 133, 0.22);
+      --border-strong: rgba(251, 113, 133, 0.36);
+      --specular: rgba(255, 228, 230, 0.06);
+      --text: #fff1f2;
+      --muted: #fda4af;
+      --primary: #f43f5e;
+      --primary-hover: #e11d48;
+      --primary-glow: rgba(244, 63, 94, 0.32);
+      --accent-soft: rgba(244, 63, 94, 0.16);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.16);
+      --danger: #fb923c;
+      --danger-bg: rgba(251, 146, 60, 0.18);
+      --warn: #facc15;
+      --warn-bg: rgba(250, 204, 21, 0.18);
+      --info-purple: #c084fc;
+      --info-purple-bg: rgba(168, 85, 247, 0.18);
+      --shadow: 0 14px 36px rgba(15, 4, 6, 0.6);
+      --color-scheme: dark;
+    }
+
+    [data-theme="nordic-frost"] {
+      --bg: #1a202c;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(136, 192, 208, 0.16), transparent 46%),
+                     radial-gradient(circle at 85% 85%, rgba(129, 161, 193, 0.14), transparent 46%);
+      --panel: rgba(43, 49, 61, 0.88);
+      --panel-solid: #2b313d;
+      --surface-2: rgba(31, 36, 46, 0.82);
+      --terminal-bg: #161a22;
+      --terminal-text: #d8dee9;
+      --border: rgba(216, 222, 233, 0.16);
+      --border-strong: rgba(216, 222, 233, 0.28);
+      --specular: rgba(236, 239, 244, 0.06);
+      --text: #eceff4;
+      --muted: #9aa7bd;
+      --primary: #88c0d0;
+      --primary-hover: #81a1c1;
+      --primary-glow: rgba(136, 192, 208, 0.28);
+      --accent-soft: rgba(136, 192, 208, 0.15);
+      --success: #a3be8c;
+      --success-bg: rgba(163, 190, 140, 0.18);
+      --danger: #bf616a;
+      --danger-bg: rgba(191, 97, 106, 0.22);
+      --warn: #ebcb8b;
+      --warn-bg: rgba(235, 203, 139, 0.2);
+      --info-purple: #b48ead;
+      --info-purple-bg: rgba(180, 142, 173, 0.22);
+      --shadow: 0 12px 30px rgba(15, 18, 24, 0.45);
+      --color-scheme: dark;
+    }
+
+    [data-theme="daylight-porcelain"] {
+      --bg: #eef2f6;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.09), transparent 44%),
+                     radial-gradient(circle at 88% 90%, rgba(14, 165, 233, 0.08), transparent 44%);
+      --panel: rgba(255, 255, 255, 0.94);
+      --panel-solid: #ffffff;
+      --surface-2: #f8fafc;
+      --terminal-bg: #0f172a;
+      --terminal-text: #e2e8f0;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --specular: rgba(255, 255, 255, 0.85);
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-glow: rgba(37, 99, 235, 0.22);
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --info-purple: #7c3aed;
+      --info-purple-bg: rgba(124, 58, 237, 0.12);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --color-scheme: light;
+    }
+
+    [data-theme="warm-sandstone"] {
+      --bg: #f4efe6;
+      --bg-gradient: radial-gradient(circle at 15% 12%, rgba(180, 83, 9, 0.09), transparent 44%),
+                     radial-gradient(circle at 85% 88%, rgba(217, 119, 6, 0.08), transparent 44%);
+      --panel: rgba(253, 251, 247, 0.94);
+      --panel-solid: #fdfbf7;
+      --surface-2: #f3ece0;
+      --terminal-bg: #1c1917;
+      --terminal-text: #f5f5f4;
+      --border: rgba(120, 53, 15, 0.15);
+      --border-strong: rgba(120, 53, 15, 0.26);
+      --specular: rgba(255, 255, 255, 0.8);
+      --text: #292524;
+      --muted: #78716c;
+      --primary: #b45309;
+      --primary-hover: #92400e;
+      --primary-glow: rgba(180, 83, 9, 0.22);
+      --accent-soft: rgba(180, 83, 9, 0.1);
+      --success: #15803d;
+      --success-bg: rgba(21, 128, 61, 0.12);
+      --danger: #b91c1c;
+      --danger-bg: rgba(185, 28, 28, 0.12);
+      --warn: #c2410c;
+      --warn-bg: rgba(194, 65, 12, 0.14);
+      --info-purple: #7e22ce;
+      --info-purple-bg: rgba(126, 34, 206, 0.12);
+      --shadow: 0 10px 28px rgba(68, 44, 18, 0.08);
+      --color-scheme: light;
+    }
+
+    [data-theme="lavender-mist"] {
+      --bg: #f2effe;
+      --bg-gradient: radial-gradient(circle at 15% 12%, rgba(124, 58, 237, 0.1), transparent 44%),
+                     radial-gradient(circle at 85% 88%, rgba(219, 39, 119, 0.08), transparent 44%);
+      --panel: rgba(255, 255, 255, 0.92);
+      --panel-solid: #ffffff;
+      --surface-2: #f6f3ff;
+      --terminal-bg: #181028;
+      --terminal-text: #ede9fe;
+      --border: rgba(109, 40, 217, 0.14);
+      --border-strong: rgba(109, 40, 217, 0.26);
+      --specular: rgba(255, 255, 255, 0.85);
+      --text: #1e1b4b;
+      --muted: #5b547a;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --primary-glow: rgba(124, 58, 237, 0.24);
+      --accent-soft: rgba(124, 58, 237, 0.1);
+      --success: #0d9488;
+      --success-bg: rgba(13, 148, 136, 0.12);
+      --danger: #e11d48;
+      --danger-bg: rgba(225, 29, 72, 0.12);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --info-purple: #9333ea;
+      --info-purple-bg: rgba(147, 51, 234, 0.12);
+      --shadow: 0 10px 28px rgba(49, 27, 102, 0.08);
+      --color-scheme: light;
+    }
+
+    /* Theme 1: Warm Alabaster — Editorial ivory paper with deep espresso ink & terracotta */
+    [data-theme="alabaster"] {
+      --bg: #f7f4ef;
+      --surface: #fdfbf7;
+      --surface-2: #f1ece3;
+      --surface-hover: #eae3d7;
+      --border: #dfd6c7;
+      --border-strong: #cbbda7;
+      --text: #221e1a;
+      --text-muted: #6b6156;
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.11);
+      --accent-text: #92400e;
+      --success: #15803d;
+      --success-bg: rgba(21, 128, 61, 0.10);
+      --warning: #b45309;
+      --warning-bg: rgba(180, 83, 9, 0.11);
+      --danger: #b91c1c;
+      --danger-bg: rgba(185, 28, 28, 0.10);
+      --shadow: 0 4px 16px rgba(45, 34, 20, 0.06);
+    }
+
+    /* Theme 2: Nordic Sage — Calm botanical stone with pine & slate */
+    [data-theme="sage"] {
+      --bg: #f2f5f3;
+      --surface: #fafcfb;
+      --surface-2: #e7ede9;
+      --surface-hover: #dde5e0;
+      --border: #cfd9d2;
+      --border-strong: #b4c3b9;
+      --text: #18231d;
+      --text-muted: #526359;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.11);
+      --accent-text: #115e59;
+      --success: #166534;
+      --success-bg: rgba(22, 101, 52, 0.10);
+      --warning: #a16207;
+      --warning-bg: rgba(161, 98, 7, 0.11);
+      --danger: #be123c;
+      --danger-bg: rgba(190, 18, 60, 0.10);
+      --shadow: 0 4px 16px rgba(18, 38, 28, 0.06);
+    }
+
+    /* Theme 3: Porcelain Indigo — Crisp Swiss-grid white with royal cobalt */
+    [data-theme="porcelain"] {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2fa;
+      --surface-hover: #e3e9f6;
+      --border: #d5deef;
+      --border-strong: #b8c6e2;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --accent: #3730a3;
+      --accent-soft: rgba(55, 48, 163, 0.10);
+      --accent-text: #312e81;
+      --success: #047857;
+      --success-bg: rgba(4, 120, 87, 0.10);
+      --warning: #b45309;
+      --warning-bg: rgba(180, 83, 9, 0.10);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.09);
+      --shadow: 0 4px 18px rgba(17, 24, 39, 0.06);
+    }
+
+    /* ============================================================
+       UNIVERSAL BOX MODEL & OVERFLOW GUARDRAILS (ANY SCREEN SIZE)
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      color-scheme: var(--color-scheme);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.3s ease;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--surface-2); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    /* ============================================================
+       TOP NAVIGATION BAR & PRIMARY MODULE TABS
+       ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 12px clamp(14px, 2.5vw, 28px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      box-shadow: 0 4px 16px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand h1 { margin: 0; font-size: clamp(1rem, 1.4vw, 1.15rem); font-weight: 800; letter-spacing: -0.015em; }
+    .brand p  { margin: 0; font-size: 0.75rem; color: var(--muted); }
+
+    .primary-tabs {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 11px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .primary-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .primary-tab-btn:hover { color: var(--text); background: var(--accent-soft); }
+
+    .primary-tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #fff;
+      box-shadow: 0 4px 14px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .synced-acct-chip {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .theme-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 9px;
+      transition: border-color 0.2s ease;
+    }
+
+    .theme-picker-wrap:hover {
+      border-color: var(--primary);
+    }
+
+    .theme-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary-glow);
+      flex-shrink: 0;
+    }
+
+    .theme-picker-wrap select {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 2px 4px;
+      cursor: pointer;
+      width: auto;
+      max-width: 215px;
+    }
+
+    .theme-picker-wrap select option,
+    .theme-picker-wrap select optgroup {
+      background: var(--panel-solid);
+      color: var(--text);
+    }
+
+    /* ============================================================
+       FLUID CONTAINER, INTERACTIVE KPI BUTTON CARDS & GLASS CARDS
+       ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: clamp(14px, 2.5vw, 28px);
+    }
+
+    .kpi-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+      align-items: stretch;
+    }
+
+    .kpi-card, .poid-box, .candidate-card {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      width: 100%;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeSlideIn 0.35s ease backwards;
+      overflow: hidden;
+    }
+
+    .kpi-card.is-clickable, .poid-box, .candidate-card {
+      cursor: pointer;
+    }
+
+    .kpi-card::before, .poid-box::before, .candidate-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mouse-x) var(--mouse-y), var(--accent-soft), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .kpi-card:hover::before, .poid-box:hover::before, .candidate-card:hover::before {
+      opacity: 1;
+    }
+
+    .kpi-card:hover, .candidate-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 30px var(--primary-glow);
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kpi-jump-hint {
+      font-size: 0.66rem;
+      color: var(--primary);
+      opacity: 0.75;
+      font-weight: 700;
+    }
+
+    .kpi-card:hover .kpi-jump-hint {
+      opacity: 1;
+    }
+
+    .kpi-value {
+      font-size: clamp(1.22rem, 1.8vw, 1.58rem);
+      font-weight: 800;
+      margin-top: 6px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .workspace-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ws-tab {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .ws-tab:hover { color: var(--text); border-color: var(--primary); transform: translateY(-1px); }
+
+    .ws-tab.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .ws-count {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(14px, 2vw, 22px);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .collapsible-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .collapsible-header h3 {
+      margin: 0;
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .collapsible-header:hover .collapse-chevron {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    .collapse-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .collapse-chevron.collapsed {
+      transform: rotate(-90deg);
+    }
+
+    .section-body {
+      margin-top: 16px;
+      width: 100%;
+      animation: fadeSlideIn 0.24s ease;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn:hover { color: var(--text); }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px var(--primary-glow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      align-items: end;
+    }
+
+    .filter-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      align-items: end;
+    }
+
+    .lookup-bar-grid {
+      display: grid;
+      grid-template-columns: minmax(215px, 1fr) minmax(240px, 2fr) minmax(195px, auto);
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      align-items: end;
+    }
+
+    @media (max-width: 860px) {
+      .lookup-bar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lookup-bar-grid > :last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 540px) {
+      .lookup-bar-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .pay-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .pay-filter-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .btn-pair {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-pair > button {
+      flex: 1 1 auto;
+      white-space: nowrap;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], input[type="date"], input[type="file"], input[type="datetime-local"], select {
+      width: 100%;
+      height: 39px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-solid);
+      color: var(--text);
+      font-size: 0.86rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="file"] {
+      height: auto;
+      padding: 7px 10px;
+    }
+
+    input[type="text"]:focus, input[type="date"]:focus, input[type="datetime-local"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .advanced-toggle {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 10px 0 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .checkbox-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      cursor: pointer;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button.run-btn {
+      height: 39px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #fff;
+      border: none;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    button.run-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px var(--primary-glow);
+      filter: brightness(1.06);
+    }
+
+    button.run-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button.run-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    button.sec-btn {
+      height: 39px;
+      background: var(--panel-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    button.sec-btn.compact {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 0.76rem;
+    }
+
+    button.sec-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    /* ============================================================
+       ACCOUNT SUMMARY 360 UNIFORM GRIDS & MULTI-ACCOUNT PICKER
+       ============================================================ */
+    .poid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .candidate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .poid-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 13px 15px;
+      cursor: pointer;
+    }
+
+    .candidate-card {
+      background: var(--surface-2);
+      border-left: 3px solid var(--primary);
+      border-radius: 11px;
+      padding: 15px 16px;
+      cursor: pointer;
+    }
+
+    .poid-box:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .poid-box .p-lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .poid-box .copy-hint {
+      font-size: 0.66rem;
+      opacity: 0;
+      color: var(--primary);
+      transition: opacity 0.2s ease;
+    }
+
+    .poid-box:hover .copy-hint {
+      opacity: 1;
+    }
+
+    .poid-box .p-val {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 5px;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .poid-box .p-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chart-sub-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 275px;
+      width: 100%;
+    }
+
+    .ics-apps-cell {
+      min-width: 220px;
+      max-width: 320px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .svc-card {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 11px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .svc-card.is-subscription {
+      border-left-color: var(--muted);
+      background: var(--panel-solid);
+    }
+
+    .svc-card.is-vas {
+      border-left-color: var(--warn);
+    }
+
+    .svc-card.sed-mismatch {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 1px var(--danger);
+    }
+
+    .svc-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .svc-header {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      cursor: pointer;
+    }
+
+    .svc-body {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--panel-solid);
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .svc-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px 14px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .sed-mismatch-pill {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    .attached-plan-box {
+      margin-top: 14px;
+      border: 1px solid var(--info-purple);
+      border-left: 4px solid var(--info-purple);
+      background: var(--surface-2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .attached-plan-box.is-vas-box {
+      border-color: var(--warn);
+      border-left-color: var(--warn);
+    }
+
+    .attached-plan-header {
+      padding: 10px 14px;
+      background: var(--info-purple-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .attached-plan-box.is-vas-box .attached-plan-header {
+      background: var(--warn-bg);
+    }
+
+    .attached-plan-body {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .profile-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .profile-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+    }
+
+    .offer-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .offer-cols { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .offer-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .offer-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .offer-descr {
+      font-size: 0.77rem;
+      color: var(--text);
+      opacity: 0.85;
+      margin-top: 4px;
+      line-height: 1.4;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    /* Wider Payments Block (2.4fr) vs Compact Enrollment Records Sidebar (1fr) */
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1180px) {
+      .two-col-split { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .two-col-split > .card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pay-detail-drawer {
+      margin-top: 14px;
+      padding: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 6px 20px var(--primary-glow);
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    /* ============================================================
+       BADGES, STATUS TOOLTIPS, TABLES & TERMINAL
+       ============================================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .badge-fail { background: var(--danger-bg); color: var(--danger); }
+    .badge-run  { background: var(--accent-soft); color: var(--primary); }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulseDot 1.1s infinite ease-in-out;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 460px;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--panel-solid);
+      color: var(--muted);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    tbody tr { cursor: pointer; transition: background 0.15s ease; }
+    tbody tr:hover { background: var(--accent-soft); }
+    tbody tr.selected-row { background: var(--accent-soft); outline: 1px solid var(--primary); }
+
+    .pill-flag-1 {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .pill-flag-0 {
+      background: var(--success-bg);
+      color: var(--success);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .pill-assurant {
+      background: var(--info-purple-bg);
+      color: var(--info-purple);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .gl-tag {
+      background: var(--accent-soft);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .status-hover-pill {
+      cursor: help;
+      border-bottom: 1px dashed currentColor;
+    }
+
+    pre.terminal {
+      width: 100%;
+      background: var(--terminal-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      max-height: 500px;
+      overflow: auto;
+      font-family: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--terminal-text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dl-links a {
+      color: var(--primary);
+      text-decoration: none;
+      margin-left: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .dl-links a:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 60;
+      max-width: calc(100vw - 44px);
+      background: var(--panel-solid);
+      color: var(--text);
+      border: 1px solid var(--primary);
+      box-shadow: var(--shadow);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- STICKY GLASS TOPBAR WITH PRIMARY MODULE SWITCHER -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-icon">BRM</div>
+        <div>
+          <h1>BRM Operations Studio</h1>
+          <p>Bill Now Validation &amp; Subscriber 360° Intelligence (BRMT &bull; BRM &bull; BRMTF &bull; BRMVI)</p>
+        </div>
+      </div>
+
+      <!-- PRIMARY MODULE TABS (ACCOUNT SUMMARY 360° ACTIVE BY DEFAULT) -->
+      <div class="primary-tabs">
+        <button type="button" class="primary-tab-btn" id="tabBtnBillNow" onclick="switchPrimaryModule('billnow')">
+          &#9889; Bill Now Recurring
+        </button>
+        <button type="button" class="primary-tab-btn active" id="tabBtnSummary" onclick="switchPrimaryModule('summary')">
+          &#128202; Account Summary 360°
+          <span class="synced-acct-chip hidden" id="navSyncedChip"></span>
+        </button>
+      </div>
+
+      <div class="nav-controls">
+        <div id="statusBadge"></div>
+
+        <div class="theme-picker-wrap" title="Switch UI Theme">
+          <span class="theme-swatch"></span>
+          <select id="themeSelect" onchange="applyTheme(this.value)">
+            <optgroup label="Light &amp; Pastel Shades">
+              <option value="daylight-porcelain">1. Daylight Porcelain (Crisp Light)</option>
+              <option value="warm-sandstone">2. Warm Sandstone (Cream &amp; Amber)</option>
+              <option value="lavender-mist">3. Lavender Mist (Soft Pastel)</option>
+              <option value="alabaster">4. Warm Alabaster</option>
+              <option value="sage">5. Nordic Sage</option>
+              <option value="porcelain">6. Porcelain Indigo</option>
+            </optgroup>
+            <optgroup label="Dark &amp; Rich Shades">
+              <option value="midnight-slate">7. Midnight Slate (Dark Blue)</option>
+              <option value="obsidian-gold">8. Obsidian &amp; Gold (Luxury Black)</option>
+              <option value="cyber-aurora">9. Cyber Aurora (Teal &amp; Cyan)</option>
+              <option value="royal-amethyst">10. Royal Amethyst (Deep Violet)</option>
+              <option value="emerald-forest">11. Emerald Forest (Dark Green)</option>
+              <option value="crimson-ember">12. Crimson Ember (Ruby &amp; Rose)</option>
+              <option value="nordic-frost">13. Nordic Frost (Cool Charcoal)</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       MODULE 1: BILL NOW RECURRING VALIDATION (HIDDEN BY DEFAULT)
+       ====================================================================== -->
+  <div id="module-billnow" class="container hidden">
+    <div class="kpi-header-row">
+      <span style="font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;">
+        Live Validation Metrics
+      </span>
+      <span class="kpi-scope-pill" id="kpiScopeBadge">Scope: All Records</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Filtered Accounts</div>
+        <div class="kpi-value" id="kpiTotal">—</div>
+        <div class="kpi-sub" id="kpiTableSub">PIN01.AMOUNT_COMPARISON_RESULTS</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Matched Accounts</div>
+        <div class="kpi-value" style="color: var(--success);" id="kpiMatched">—</div>
+        <div class="kpi-sub" id="kpiMatchRate">0% pass rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Discrepancies Found</div>
+        <div class="kpi-value" style="color: var(--danger);" id="kpiDiffs">—</div>
+        <div class="kpi-sub">Quote vs Estimate / Cycle flag = 1</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Latest Execution in View</div>
+        <div class="kpi-value" style="font-size: 1.15rem;" id="kpiLastRun">—</div>
+        <div class="kpi-sub" id="kpiLastAcct">Click any row below to inspect logs</div>
+      </div>
+    </div>
+
+    <div class="workspace-nav">
+      <button type="button" class="ws-tab active" data-ws="ws-run" onclick="switchWorkspace('ws-run')">
+        &#9654; Run Validation
+      </button>
+      <button type="button" class="ws-tab" data-ws="ws-db" onclick="switchWorkspace('ws-db')">
+        &#128202; Database Records <span class="ws-count" id="wsDbCount">0</span>
+      </button>
+      <button type="button" class="ws-tab" data-ws="ws-inspector" onclick="switchWorkspace('ws-inspector')">
+        &#128269; Opcode Log Inspector
+      </button>
+      <button type="button" class="ws-tab" data-ws="ws-console" onclick="switchWorkspace('ws-console')">
+        &#128187; Execution Console
+      </button>
+    </div>
+
+    <!-- WORKSPACE 1: RUN VALIDATION -->
+    <div id="ws-run">
+      <form id="runForm" class="card">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" data-mode="single" onclick="setMode('single')">Single Account</button>
+          <button type="button" class="mode-btn" data-mode="bulk" onclick="setMode('bulk')">Bulk CSV Upload</button>
+        </div>
+
+        <input type="hidden" name="mode" id="modeInput" value="single" />
+
+        <div id="singleSection">
+          <div class="toolbar">
+            <label for="account_no" style="margin:0;">Account Number * (Synced with Account Summary 360°)</label>
+            <button type="button" class="sec-btn compact" onclick="jumpToAccountSummary()">
+              Inspect in Account Summary 360° &#8594;
+            </button>
+          </div>
+          <input type="text" id="account_no" name="account_no" style="margin-top:6px;"
+                 placeholder="Enter BRM account number (e.g. 0850003306)"
+                 oninput="syncAccountAcrossTabs(this.value, 'billnow')" />
+          <div class="grid" style="margin-top:12px;">
+            <div>
+              <label for="runBrand">Eligible Brand</label>
+              <select id="runBrand" name="brand" onchange="updateBrandOperations(this.value)">
+                <option value="TBV">TBV (.tbv) - Quote + Estimate</option>
+                <option value="ST">ST (.st) - Quote only</option>
+                <option value="SM">Simple Mobile (.simplemobile) - Quote only</option>
+                <option value="WFM">Walmart (.walmart) - Quote only</option>
+                <option value="TF">Tracfone (.tracfone) - Quote only</option>
+                <option value="VI">VI (.visible) - Estimate only</option>
+              </select>
+            </div>
+            <div>
+              <label for="runOperations">Eligible Operations</label>
+              <input type="text" id="runOperations" value="Quote + Estimate" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div id="bulkSection" class="hidden">
+          <label for="csv_file">Accounts CSV File * (one account number per line)</label>
+          <input type="file" id="csv_file" name="csv_file" accept=".csv,.txt" />
+        </div>
+
+        <button type="button" class="advanced-toggle" onclick="toggleAdvanced()">
+          <span id="advArrow">&#9656;</span> Advanced Override Options (Schema, Table, Output Dir, Mail, Flags)
+        </button>
+
+        <div id="advancedDrawer" class="hidden">
+          <div class="grid">
+            <div>
+              <label for="output_dir">Output Root Directory (-o)</label>
+              <input type="text" id="output_dir" name="output_dir" placeholder="/efs-brm-logs/dmittal (default)" />
+            </div>
+            <div>
+              <label for="db_schema">DB Schema (-s)</label>
+              <input type="text" id="db_schema" name="db_schema" value="PIN01" />
+            </div>
+            <div>
+              <label for="db_table">DB Table (-t)</label>
+              <input type="text" id="db_table" name="db_table" value="AMOUNT_COMPARISON_RESULTS" />
+            </div>
+            <div>
+              <label for="mail_to">Override Mail Recipients (-m)</label>
+              <input type="text" id="mail_to" name="mail_to" placeholder="user1@verizon.com,user2@verizon.com" />
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <label><input type="checkbox" name="no_db" value="1" /> Skip Database Insert (<code>--no-db</code>)</label>
+            <label><input type="checkbox" name="no_mail" value="1" /> Do Not Send Email (<code>--no-mail</code>)</label>
+            <label><input type="checkbox" name="cleanup" value="1" /> Cleanup Old Cycle Logs (<code>--cleanup</code>)</label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="run-btn" id="submitBtn">Execute Validation</button>
+          <span id="timerText" style="color: var(--muted); font-size: 0.85rem;"></span>
+        </div>
+      </form>
+
+      <div id="resultsCard" class="card hidden">
+        <div class="toolbar">
+          <div>
+            <h3 style="margin:0;">Latest Run Comparison Results</h3>
+            <span style="font-size:0.8rem; color:var(--muted);">Click any row to open Quote &amp; Cycle Forward outputs</span>
+          </div>
+          <div class="dl-links" id="downloadLinks"></div>
+        </div>
+        <div class="table-wrap" id="tableContainer"></div>
+      </div>
+    </div>
+
+    <!-- WORKSPACE 2: DATABASE RECORDS -->
+    <div id="ws-db" class="card">
+      <div class="toolbar">
+        <div>
+          <h3 style="margin:0;">Database Table Records (<span id="dbTableLabel">PIN01.AMOUNT_COMPARISON_RESULTS</span>)</h3>
+          <span style="font-size:0.8rem; color:var(--muted);" id="dbCountLabel">Click any row to inspect Quote &amp; Cycle Forward outputs &amp; sync account</span>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="sec-btn" onclick="resetDbFilters()">Reset Filters</button>
+          <button type="button" class="sec-btn" onclick="loadDbRecords()">&#8635; Refresh DB</button>
+        </div>
+      </div>
+
+      <div class="filter-bar-grid">
+        <div>
+          <label for="dbSearchInput">Search Account / Epoch / AAC</label>
+          <input type="text" id="dbSearchInput" placeholder="e.g. 0850003576" oninput="applyDbFilters()" />
+        </div>
+        <div>
+          <label for="dbGlFilter">GL Segment</label>
+          <select id="dbGlFilter" onchange="applyDbFilters()">
+            <option value="ALL">All GL Segments</option>
+          </select>
+        </div>
+        <div>
+          <label for="dbFlagFilter">Comparison Status</label>
+          <select id="dbFlagFilter" onchange="applyDbFilters()">
+            <option value="ALL">All Records</option>
+            <option value="DIFF">Differences Only (Flag = 1)</option>
+            <option value="MATCH">Matches Only (Flag = 0)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dbDateFrom">Execution From</label>
+          <input type="datetime-local" id="dbDateFrom" onchange="applyDbFilters()" />
+        </div>
+        <div>
+          <label for="dbDateTo">Execution To</label>
+          <input type="datetime-local" id="dbDateTo" onchange="applyDbFilters()" />
+        </div>
+      </div>
+
+      <div id="dbErrorBox" class="hidden" style="color: var(--danger); margin-top: 10px; font-size: 0.85rem;"></div>
+      <div class="table-wrap" id="dbTableContainer"></div>
+    </div>
+
+    <!-- WORKSPACE 3: OPCODE LOG INSPECTOR -->
+    <div id="ws-inspector" class="card hidden">
+      <div class="toolbar" style="margin-bottom: 14px;">
+        <div>
+          <h3 style="margin:0;" id="inspectorTitle">Account Opcode Outputs</h3>
+          <span style="font-size:0.8rem; color:var(--muted);" id="inspectorMeta">Select any account row from the table to inspect logs</span>
+        </div>
+        <button type="button" class="sec-btn" onclick="jumpToAccountSummary()">Open in Account Summary 360° &#8594;</button>
+      </div>
+
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-pane="quotePane" onclick="switchLogTab('quotePane')">Quote Output</button>
+        <button type="button" class="mode-btn" data-pane="cyclePane" onclick="switchLogTab('cyclePane')">Cycle Forward + Bill Now</button>
+        <button type="button" class="mode-btn" data-pane="estimatePane" onclick="switchLogTab('estimatePane')">Estimate Output</button>
+      </div>
+
+      <div id="quotePane">
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;" id="quoteFilePath"></div>
+        <pre class="terminal" id="quoteOutputPre">No account selected yet.</pre>
+      </div>
+      <div id="cyclePane" class="hidden">
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;" id="cycleFilePath"></div>
+        <pre class="terminal" id="cycleOutputPre">No account selected yet.</pre>
+      </div>
+      <div id="estimatePane" class="hidden">
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;" id="estimateFilePath"></div>
+        <pre class="terminal" id="estimateOutputPre">No account selected yet.</pre>
+      </div>
+    </div>
+
+    <!-- WORKSPACE 4: EXECUTION CONSOLE -->
+    <div id="ws-console" class="card hidden">
+      <div class="toolbar" style="margin-bottom: 12px;">
+        <h3 style="margin:0;">Execution Console Output</h3>
+        <button type="button" class="sec-btn" onclick="copyConsole()">Copy Output</button>
+      </div>
+      <pre class="terminal" id="consoleOutput">Run a validation to view live Perl script execution output here.</pre>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODULE 2: ACCOUNT SUMMARY 360° (DEFAULT ACTIVE VIEW)
+       ====================================================================== -->
+  <div id="module-summary" class="container">
+    <!-- SEARCH & SYNC BAR -->
+    <div class="card">
+      <div class="toolbar" style="margin-bottom: 12px;">
+        <div>
+          <h3 style="margin:0;">Subscriber 360° Account Lookup (BRMT &bull; BRM &bull; BRMTF &bull; BRMVI)</h3>
+          <span style="font-size:0.8rem; color:var(--muted);">
+            Entering an account number here automatically populates the Bill Now Recurring tab
+          </span>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="sec-btn" onclick="toggleAllCollapsibleSections()">Collapse / Expand All Sections</button>
+          <button type="button" class="sec-btn" onclick="jumpToBillNowWithAccount()">
+            &#9889; Run Bill Now Validation
+          </button>
+        </div>
+      </div>
+
+      <div class="lookup-bar-grid">
+        <div>
+          <label for="sumLookupType">Lookup Key</label>
+          <select id="sumLookupType">
+            <option value="account_no">Account Number (account_no)</option>
+            <option value="aac_source">AAC Source (aac_source)</option>
+            <option value="account_poid">Account POID (account_poid)</option>
+            <option value="serv_poid">Service POID (serv_poid)</option>
+            <option value="login">Service Login / MDN (login)</option>
+            <option value="esn">ESN (x_service_id)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sumLookupValue">Identifier Value *</label>
+          <input type="text" id="sumLookupValue" placeholder="e.g. 0870041028"
+                 oninput="if(document.getElementById('sumLookupType').value==='account_no') syncAccountAcrossTabs(this.value, 'summary')"
+                 onkeydown="if(event.key==='Enter'){ event.preventDefault(); fetchAccountSummary(); }" />
+        </div>
+        <div>
+          <button type="button" class="run-btn" style="width:100%;" id="sumFetchBtn" onclick="fetchAccountSummary()">
+            &#128269; Fetch Account Summary
+          </button>
+        </div>
+      </div>
+
+      <div id="sumErrorBox" class="hidden" style="color: var(--danger); margin-top: 12px; font-size: 0.86rem; font-weight: 600;"></div>
+    </div>
+
+    <!-- MULTIPLE ACCOUNTS DISAMBIGUATION PICKER (ONLY SHOWN WHEN > 1 ACCOUNT MATCHES) -->
+    <div id="sumMultiAccountCard" class="card hidden">
+      <div class="toolbar" style="margin-bottom: 14px;">
+        <div>
+          <h3 style="margin:0;" id="sumMultiTitle">Multiple Accounts Found</h3>
+          <span style="font-size:0.8rem; color:var(--muted);">
+            Select the specific account below to load its full 360° profile
+          </span>
+        </div>
+      </div>
+      <div class="candidate-grid" id="sumCandidateGrid"></div>
+    </div>
+
+    <!-- EMPTY PLACEHOLDER BEFORE FIRST SEARCH -->
+    <div id="sumEmptyState" class="card" style="text-align:center; padding: 54px 20px;">
+      <div style="font-size: 2.4rem; margin-bottom: 10px;">&#128202;</div>
+      <h3 style="margin: 0 0 6px 0;">Ready to Inspect Account Profile Across All 6 Brands</h3>
+      <p style="color: var(--muted); font-size: 0.88rem; max-width: 680px; margin: 0 auto;">
+        Scans <code>BRMT</code> (ST, TBV), <code>BRM</code> (SM, WFM), <code>BRMTF</code> (TRACFONE), and <code>BRMVI</code> (VISIBLE). Inspects services, date-only BRM vs. Clarify SED, ESN, Assurant/VAS/Perk plans, service profiles, cash balance wallet, payments, enrollments, and NSA batch jobs.
+      </p>
+    </div>
+
+    <!-- POPULATED ACCOUNT SUMMARY CONTENT -->
+    <div id="sumContentArea" class="hidden">
+      <!-- TOP INTERACTIVE NAVIGATION KPI CARDS (CLICKABLE BUTTONS) -->
+      <div class="kpi-grid">
+        <button type="button" class="kpi-card is-clickable" onclick="navigateToSection('cardIdentity', 'secIdentityBody', 'chevIdentity')">
+          <div class="kpi-label">
+            <span>Account Number &amp; Schema</span>
+            <span class="kpi-jump-hint">VIEW &#8595;</span>
+          </div>
+          <div class="kpi-value" id="sumKpiAcctNo">—</div>
+          <div class="kpi-sub" id="sumKpiAac">AAC Source: —</div>
+        </button>
+
+        <button type="button" class="kpi-card is-clickable" onclick="navigateToSection('cardIdentity', 'secIdentityBody', 'chevIdentity')">
+          <div class="kpi-label">
+            <span>GL Segment &amp; Created</span>
+            <span class="kpi-jump-hint">IDENTITY &#8595;</span>
+          </div>
+          <div class="kpi-value" style="font-size:1.25rem;" id="sumKpiGl">—</div>
+          <div class="kpi-sub" id="sumKpiCreated">Created: —</div>
+        </button>
+
+        <button type="button" class="kpi-card is-clickable" onclick="navigateToSection('cardServices', 'secServicesBody', 'chevServices')">
+          <div class="kpi-label">
+            <span>Active Services</span>
+            <span class="kpi-jump-hint">SERVICES &#8595;</span>
+          </div>
+          <div class="kpi-value" style="color: var(--primary);" id="sumKpiServices">0 Active</div>
+          <div class="kpi-sub" id="sumKpiOffers">of 0 total services &bull; 0 Products &bull; 0 Discounts</div>
+        </button>
+
+        <button type="button" class="kpi-card is-clickable" onclick="navigateToSection('cardCashBal', 'secCashBalBody', 'chevCashBal')">
+          <div class="kpi-label">
+            <span>Cash Wallet Balance</span>
+            <span class="kpi-jump-hint">WALLET &#8595;</span>
+          </div>
+          <div class="kpi-value" style="color: var(--warn);" id="sumKpiCashBal">—</div>
+          <div class="kpi-sub" id="sumKpiCashLogs">0 MTA log entries</div>
+        </button>
+
+        <button type="button" class="kpi-card is-clickable" onclick="navigateToSection('cardPayments', 'secPaymentsBody', 'chevPayments')">
+          <div class="kpi-label">
+            <span>Recent Payments Total</span>
+            <span class="kpi-jump-hint">PAYMENTS &#8595;</span>
+          </div>
+          <div class="kpi-value" style="color: var(--success);" id="sumKpiPayTotal">$0.00</div>
+          <div class="kpi-sub" id="sumKpiPayCount">Last 0 transactions</div>
+        </button>
+      </div>
+
+      <!-- SECTION 1: COLLAPSIBLE ACCOUNT IDENTITY & CARD DETAILS -->
+      <div class="card" id="cardIdentity">
+        <div class="collapsible-header" onclick="toggleSection('secIdentityBody', 'chevIdentity')">
+          <div>
+            <h3>Account Identity &amp; Payment Card Details</h3>
+            <span style="font-size:0.78rem; color:var(--muted);">Click any tile to copy POID or identifier to clipboard</span>
+          </div>
+          <div class="toolbar-actions">
+            <span class="gl-tag" id="sumMatchedSchemaBadge">SCHEMA: BRMT</span>
+            <span class="collapse-chevron" id="chevIdentity">&#9662;</span>
+          </div>
+        </div>
+
+        <div class="section-body" id="secIdentityBody">
+          <div class="poid-grid" id="sumPoidGrid"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: COLLAPSIBLE PAYMENT & TAX ANALYTICS (WITH TOTAL AMOUNT / TAXES / BOTH FILTER) -->
+      <div class="card" id="cardCharts">
+        <div class="collapsible-header" onclick="toggleSection('secChartsBody', 'chevCharts')">
+          <div>
+            <h3>Payment &amp; Tax Breakdown (CS Amount, Due, Adjusted &amp; Taxes)</h3>
+            <span style="font-size:0.78rem; color:var(--muted);">Click any bar or data point to jump directly to that transaction's line-level details</span>
+          </div>
+          <div class="toolbar-actions" onclick="event.stopPropagation()">
+            <div class="mode-switch" style="margin:0;">
+              <button type="button" class="mode-btn active" id="chartSeriesBoth" onclick="setPayChartSeries('both')">Both</button>
+              <button type="button" class="mode-btn" id="chartSeriesAmount" onclick="setPayChartSeries('amount')">Total Amount Only</button>
+              <button type="button" class="mode-btn" id="chartSeriesTax" onclick="setPayChartSeries('tax')">Taxes Only</button>
+            </div>
+            <div class="mode-switch" style="margin:0;">
+              <button type="button" class="mode-btn active" id="chartTypeBar" onclick="togglePayChartType('bar')">Bar</button>
+              <button type="button" class="mode-btn" id="chartTypeLine" onclick="togglePayChartType('line')">Line</button>
+            </div>
+            <span class="collapse-chevron" id="chevCharts" onclick="toggleSection('secChartsBody', 'chevCharts')">&#9662;</span>
+          </div>
+        </div>
+
+        <div class="section-body" id="secChartsBody">
+          <div class="chart-sub-box">
+            <div class="chart-canvas-wrap">
+              <canvas id="sumPaymentsChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: COLLAPSIBLE SERVICES, ACTIVE/ALL OFFER FILTER, PROFILES, VAS/PERK/ASSURANT -->
+      <div class="card" id="cardServices">
+        <div class="collapsible-header" onclick="toggleSection('secServicesBody', 'chevServices')">
+          <div>
+            <h3>Services, Profiles, Active PINs &amp; BRM vs. CLFY SED (<span id="sumSvcHeaderCount">0</span>)</h3>
+            <span style="font-size:0.8rem; color:var(--muted);">
+              <code>/service/subscription</code> shown first &bull; Attached Assurant, VAS &amp; Perk plans &bull; Churn/FCOT, Change Plan &amp; Lifeline Profiles
+            </span>
+          </div>
+          <div class="toolbar-actions" onclick="event.stopPropagation()">
+            <div class="mode-switch" style="margin:0;">
+              <button type="button" class="mode-btn active" id="offerFilterAll" onclick="setOfferFilter('all')">All Products &amp; Discounts</button>
+              <button type="button" class="mode-btn" id="offerFilterActive" onclick="setOfferFilter('active')">Active Only (Status 1)</button>
+            </div>
+            <button type="button" class="sec-btn" onclick="toggleAllServices()">Expand / Collapse Cards</button>
+            <span class="collapse-chevron" id="chevServices" onclick="toggleSection('secServicesBody', 'chevServices')">&#9662;</span>
+          </div>
+        </div>
+
+        <div class="section-body" id="secServicesBody">
+          <div id="sumServicesContainer"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 4 & 5: WIDER PAYMENTS BLOCK (2.4fr) & COMPACT ENROLLMENT RECORDS (1fr) -->
+      <div class="two-col-split">
+        <div class="card" id="cardPayments">
+          <div class="collapsible-header" onclick="toggleSection('secPaymentsBody', 'chevPayments')">
+            <div>
+              <h3>Payments Block (Last 10 Transactions)</h3>
+              <span style="font-size:0.78rem; color:var(--muted);">
+                Includes Status Description after amounts &bull; Click any row for line items &amp; Event Balance Impacts
+              </span>
+            </div>
+            <span class="collapse-chevron" id="chevPayments">&#9662;</span>
+          </div>
+
+          <div class="section-body" id="secPaymentsBody">
+            <div class="pay-filter-grid">
+              <div>
+                <label for="payDateFrom">From Date</label>
+                <input type="date" id="payDateFrom" />
+              </div>
+              <div>
+                <label for="payDateTo">To Date</label>
+                <input type="date" id="payDateTo" />
+              </div>
+              <div class="btn-pair">
+                <button type="button" class="run-btn" onclick="fetchAccountSummary(selectedTargetSchema, selectedTargetPoid)">Filter</button>
+                <button type="button" class="sec-btn" onclick="clearPayDateRange()">Clear</button>
+              </div>
+            </div>
+
+            <div class="table-wrap" id="sumPaymentsTableWrap"></div>
+
+            <!-- SELECTED TRANSACTION LINE-LEVEL ITEMS & EVENT BALANCE IMPACTS DRAWER -->
+            <div id="payLineItemDrawer" class="pay-detail-drawer hidden"></div>
+          </div>
+        </div>
+
+        <div class="card" id="cardEnrollment">
+          <div class="collapsible-header" onclick="toggleSection('secEnrollmentBody', 'chevEnrollment')">
+            <div>
+              <h3>Enrollment Records</h3>
+              <span style="font-size:0.78rem; color:var(--muted);">Account Profile &amp; Service ENROLLMENT_T</span>
+            </div>
+            <span class="collapse-chevron" id="chevEnrollment">&#9662;</span>
+          </div>
+
+          <div class="section-body" id="secEnrollmentBody">
+            <div id="sumEnrollmentContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6: COLLAPSIBLE CASH BALANCE WALLET & MTA LOGS (TF_CASH_BALANCE_T / TF_CASH_BAL_MTA_LOG_T) -->
+      <div class="card" id="cardCashBal">
+        <div class="collapsible-header" onclick="toggleSection('secCashBalBody', 'chevCashBal')">
+          <div>
+            <h3>Cash Balance Wallet &amp; MTA Transaction Log (<span id="sumCashLogCount">0</span>)</h3>
+            <span style="font-size:0.78rem; color:var(--muted);">
+              <code>TF_CASH_BALANCE_T</code> &amp; <code>TF_CASH_BAL_MTA_LOG_T</code> (including failed wallet transactions)
+            </span>
+          </div>
+          <div class="toolbar-actions">
+            <span class="gl-tag" id="sumCashBalBadge">Current Wallet: N/A</span>
+            <span class="collapse-chevron" id="chevCashBal">&#9662;</span>
+          </div>
+        </div>
+
+        <div class="section-body" id="secCashBalBody">
+          <div class="table-wrap" style="margin-top:0;" id="sumCashLogTableWrap"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 7: COLLAPSIBLE NSA BATCH JOBS (TF_NSA_BATCH_JOB_T) -->
+      <div class="card" id="cardNsa">
+        <div class="collapsible-header" onclick="toggleSection('secNsaBody', 'chevNsa')">
+          <div>
+            <h3>NSA Batch Jobs (<span id="sumNsaCount">0</span>)</h3>
+            <span style="font-size:0.78rem; color:var(--muted);">
+              <code>TF_NSA_BATCH_JOB_T</code> &bull; Transaction Date (America/Toronto), Description, Status, Source &amp; Tracking ID
+            </span>
+          </div>
+          <span class="collapse-chevron" id="chevNsa">&#9662;</span>
+        </div>
+
+        <div class="section-body" id="secNsaBody">
+          <div class="table-wrap" style="margin-top:0;" id="sumNsaTableWrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    let dbColumns = [];
+    let dbRows = [];
+    let sharedAccountNo = "";
+    let lastFetchedSummaryAcct = "";
+    let selectedTargetSchema = "";
+    let selectedTargetPoid = "";
+    let currentSummaryData = null;
+    const summarySectionsLoaded = new Set();
+    const summarySectionPromises = {};
+    const summarySectionErrors = {};
+    let summaryRequestToken = 0;
+    let payChartInstance = null;
+    let payChartKind = "bar";
+    let payChartSeriesMode = "both";
+    let offerFilterMode = "all";
+    let allServicesExpanded = true;
+    let allSectionsExpanded = true;
+
+    const PAYMENT_STATUS_MAP = {
+      "1":   "TF_PYMT_AUTH_REQUESTED (1)",
+      "2":   "TF_PYMT_AUTH_SUCCESS (2)",
+      "3":   "TF_PYMT_SETTLE_REQUESTED (3)",
+      "4":   "TF_PYMT_SETTLE_SUCCESS (4)",
+      "6":   "TF_PYMT_AUTH_MTA_FAILED (6)",
+      "7":   "TF_PYMT_AUTH_REJECTED (7)",
+      "8":   "TF_PYMT_AUTH_FAILED (8)",
+      "9":   "TF_PYMT_SETTLE_FAILED (9)",
+      "10":  "TF_PYMT_SETTLE_PYMT_COLLECT_FAILED (10)",
+      "11":  "TF_PYMT_SETTLE_PYMT_EVENT_CREATION_FAILED (11)",
+      "12":  "TF_FULFILLMENT_FAILED (12)",
+      "13":  "TF_FULFILLMENT_SUCCESS (13)",
+      "14":  "BENEFITS_DELIVERY_FAILURE_RETRIABLE (14)",
+      "15":  "BENEFITS_DELIVERY_SUCCESS (15)",
+      "16":  "BENEFITS_DELIVERY_FAILURE_NONRETRIABLE (16)",
+      "21":  "BENEFITS_DELIVERY_FAILURE_CB_TRANS (21)",
+      "22":  "BENEFITS_DELIVERY_BRM_FAILURE_CB_TRANS (22)",
+      "23":  "TF_PYMT_AUTH_FAILED_COLLECTION_EXECUTED (23)",
+      "24":  "TF_PYMT_SETTLE_FAIL_COLLECTIONS_EXECUTED (24)",
+      "25":  "TF_PYMT_PRIMARY_FAILED_BACKUP_AVAILABLE (25)",
+      "26":  "BENEFITS_DELIVERY_FAILURE_NSA (26)",
+      "100": "TF_PYMT_NSA_AUTH_REQUESTED (100)",
+      "106": "TF_PYMT_AUTH_MTA_FAILED_NSA (106)"
+    };
+
+    const CHANNEL_ID_MAP = {
+      "0":  "ALL",
+      "1":  "WEB",
+      "2":  "MOB_APP",
+      "3":  "CLFY_APP",
+      "4":  "IVR",
+      "5":  "TAS",
+      "6":  "UDP",
+      "7":  "BATCH",
+      "8":  "FISERV",
+      "9":  "BANCO",
+      "10": "RTR",
+      "11": "BRM",
+      "12": "DAP_RECURRING",
+      "13": "WARP_RECURRING",
+      "14": "SMS",
+      "15": "RETAIL",
+      "16": "INDIRECT",
+      "17": "ECOMM",
+      "18": "BOT",
+      "19": "GDP",
+      "20": "PEGA",
+      "21": "AURA-CARE",
+      "22": "AURA-INDIRECT",
+      "23": "APP",
+      "24": "SMARTPAY",
+      "27": "UPP"
+    };
+
+    function formatPaymentStatus(code) {
+      const c = String(code ?? "").trim();
+      const desc = PAYMENT_STATUS_MAP[c] || `STATUS (${c || "UNKNOWN"})`;
+      const successCodes = new Set(["2", "4", "13", "15"]);
+      const pendingCodes = new Set(["1", "3", "25", "100"]);
+      const cls = successCodes.has(c) ? "pill-flag-0" : (pendingCodes.has(c) ? "pill-warn" : "pill-flag-1");
+      return { code: c || "—", desc, cls };
+    }
+
+    function formatOfferStatus(code) {
+      const c = String(code ?? "").trim();
+      if (c === "1") return { label: "Active (1)", cls: "pill-flag-0" };
+      if (c === "2") return { label: "Inactive (2)", cls: "pill-warn" };
+      if (c === "3") return { label: "Cancelled (3)", cls: "pill-flag-1" };
+      return { label: `Status (${c || "—"})`, cls: "gl-tag" };
+    }
+
+    function formatChannelId(code) {
+      const c = String(code ?? "").trim();
+      if (!c) return "—";
+      const name = CHANNEL_ID_MAP[c];
+      return name ? `${name} (${c})` : `CHANNEL (${c})`;
+    }
+
+    function formatPercent(rawPct) {
+      const s = String(rawPct ?? "").trim();
+      if (!s) return "—";
+      const num = parseFloat(s);
+      if (isNaN(num)) return s;
+      const pctVal = num * 100;
+      return `${Number.isInteger(pctVal) ? pctVal : pctVal.toFixed(2)}%`;
+    }
+
+    function extractDateOnly(dtStr) {
+      const s = String(dtStr ?? "").trim();
+      if (!s || s === "N/A") return "N/A";
+      return s.split(" ")[0];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    function copyText(val, label) {
+      if (!val || val === "—") return;
+      navigator.clipboard.writeText(val).then(() => showToast(`Copied ${label}: ${val}`));
+    }
+
+    function animateCounter(el, targetNum, prefix = "", suffix = "", decimals = 0) {
+      if (!el || isNaN(targetNum)) {
+        if (el) el.textContent = `${prefix}${targetNum}${suffix}`;
+        return;
+      }
+      const duration = 520;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = targetNum * eased;
+        el.textContent = `${prefix}${current.toFixed(decimals)}${suffix}`;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function applyTheme(themeId) {
+      document.documentElement.setAttribute("data-theme", themeId);
+      localStorage.setItem("brm_gui_theme", themeId);
+      const sel = document.getElementById("themeSelect");
+      if (sel && sel.value !== themeId) sel.value = themeId;
+      if (currentSummaryData) renderSummaryCharts(currentSummaryData);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatServiceStatus(code) {
+      const c = String(code ?? "").trim();
+      if (c === "10100") return { label: "Active", cls: "pill-flag-0" };
+      if (c === "10102") return { label: "Inactive", cls: "pill-warn" };
+      if (c === "10103") return { label: "Closed", cls: "pill-flag-1" };
+      return { label: c || "Unknown", cls: "gl-tag" };
+    }
+
+    /* ============================================================
+       INTERACTIVE CURSOR SPOTLIGHT EFFECT ON CARDS
+       ============================================================ */
+    document.addEventListener("pointermove", (e) => {
+      const target = e.target.closest(".kpi-card, .poid-box, .candidate-card");
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      target.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+      target.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    });
+
+    /* ============================================================
+       COLLAPSIBLE & CARD NAVIGATION CONTROLS
+       ============================================================ */
+    function toggleSection(bodyId, chevronId) {
+      const body = document.getElementById(bodyId);
+      const chev = document.getElementById(chevronId);
+      if (!body) return;
+      const isHidden = body.classList.toggle("hidden");
+      if (chev) chev.classList.toggle("collapsed", isHidden);
+      if (!isHidden && bodyId === "secChartsBody" && payChartInstance) {
+        payChartInstance.resize();
+      }
+      if (!isHidden) ensureSummarySection(bodyId);
+    }
+
+    function navigateToSection(cardId, bodyId, chevronId) {
+      const body = document.getElementById(bodyId);
+      const chev = document.getElementById(chevronId);
+      const card = document.getElementById(cardId);
+      if (body && body.classList.contains("hidden")) {
+        body.classList.remove("hidden");
+        if (chev) chev.classList.remove("collapsed");
+      }
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      ensureSummarySection(bodyId);
+    }
+
+    function toggleAllCollapsibleSections() {
+      allSectionsExpanded = !allSectionsExpanded;
+      const pairs = [
+        ["secIdentityBody", "chevIdentity"],
+        ["secChartsBody", "chevCharts"],
+        ["secServicesBody", "chevServices"],
+        ["secPaymentsBody", "chevPayments"],
+        ["secEnrollmentBody", "chevEnrollment"],
+        ["secCashBalBody", "chevCashBal"],
+        ["secNsaBody", "chevNsa"]
+      ];
+      pairs.forEach(([bId, cId]) => {
+        const b = document.getElementById(bId);
+        const c = document.getElementById(cId);
+        if (b) b.classList.toggle("hidden", !allSectionsExpanded);
+        if (c) c.classList.toggle("collapsed", !allSectionsExpanded);
+      });
+      if (allSectionsExpanded && payChartInstance) {
+        payChartInstance.resize();
+      }
+    }
+
+    /* ============================================================
+       CROSS-TAB ACCOUNT SYNCHRONIZATION
+       ============================================================ */
+    function syncAccountAcrossTabs(acctVal, sourceTab) {
+      const cleaned = (acctVal || "").trim();
+      sharedAccountNo = cleaned;
+
+      const billNowInput = document.getElementById("account_no");
+      const summaryInput = document.getElementById("sumLookupValue");
+      const summaryType  = document.getElementById("sumLookupType");
+      const navChip      = document.getElementById("navSyncedChip");
+
+      if (sourceTab !== "billnow" && billNowInput) {
+        billNowInput.value = cleaned;
+      }
+      if (sourceTab !== "summary" && summaryInput && summaryType.value === "account_no") {
+        summaryInput.value = cleaned;
+      }
+
+      if (cleaned) {
+        navChip.textContent = cleaned;
+        navChip.classList.remove("hidden");
+      } else {
+        navChip.classList.add("hidden");
+      }
+    }
+
+    function switchPrimaryModule(modName) {
+      const isBillNow = modName === "billnow";
+      document.getElementById("module-billnow").classList.toggle("hidden", !isBillNow);
+      document.getElementById("module-summary").classList.toggle("hidden", isBillNow);
+
+      document.getElementById("tabBtnBillNow").classList.toggle("active", isBillNow);
+      document.getElementById("tabBtnSummary").classList.toggle("active", !isBillNow);
+
+      if (!isBillNow) {
+        const currentAcct = document.getElementById("sumLookupValue").value.trim() || sharedAccountNo;
+        if (currentAcct && currentAcct !== lastFetchedSummaryAcct) {
+          document.getElementById("sumLookupValue").value = currentAcct;
+          fetchAccountSummary();
+        } else if (payChartInstance) {
+          payChartInstance.resize();
+        }
+      }
+    }
+
+    function jumpToAccountSummary() {
+      const acct = document.getElementById("account_no").value.trim() || sharedAccountNo;
+      if (acct) {
+        document.getElementById("sumLookupType").value = "account_no";
+        syncAccountAcrossTabs(acct, "billnow");
+      }
+      switchPrimaryModule("summary");
+    }
+
+    function jumpToBillNowWithAccount() {
+      const acct = (currentSummaryData && currentSummaryData.identity && currentSummaryData.identity.account_no)
+        || document.getElementById("sumLookupValue").value.trim();
+      if (acct) {
+        syncAccountAcrossTabs(acct, "summary");
+        setMode("single");
+      }
+      switchPrimaryModule("billnow");
+      switchWorkspace("ws-run");
+      showToast(`Account ${acct} loaded into Bill Now Recurring runner`);
+    }
+
+    /* ============================================================
+       BILL NOW WORKSPACE CONTROLS
+       ============================================================ */
+    function toggleAdvanced() {
+      const drawer = document.getElementById("advancedDrawer");
+      const arrow = document.getElementById("advArrow");
+      const isHidden = drawer.classList.toggle("hidden");
+      arrow.innerHTML = isHidden ? "&#9656;" : "&#9662;";
+    }
+
+    function switchWorkspace(wsId) {
+      document.querySelectorAll(".ws-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.ws === wsId);
+      });
+
+      const sections = ["ws-run", "ws-db", "ws-inspector", "ws-console"];
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (wsId === "ws-run") {
+          el.classList.toggle("hidden", id !== "ws-run" && id !== "ws-db");
+        } else {
+          el.classList.toggle("hidden", id !== wsId);
+        }
+      });
+    }
+
+    function setMode(mode) {
+      document.getElementById("modeInput").value = mode;
+      document.querySelectorAll("#runForm .mode-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      document.getElementById("singleSection").classList.toggle("hidden", mode !== "single");
+      document.getElementById("bulkSection").classList.toggle("hidden", mode !== "bulk");
+    }
+
+    function updateBrandOperations(brand) {
+      const operations = {
+        ST: "Quote only",
+        TBV: "Quote + Estimate",
+        SM: "Quote only",
+        WFM: "Quote only",
+        TF: "Quote only",
+        VI: "Estimate only"
+      };
+      document.getElementById("runOperations").value = operations[brand] || "Quote only";
+    }
+
+    function switchLogTab(paneId) {
+      ["quotePane", "cyclePane", "estimatePane"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== paneId);
+      });
+      document.querySelectorAll("#ws-inspector .mode-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.pane === paneId);
+      });
+    }
+
+    function copyConsole() {
+      const text = document.getElementById("consoleOutput").textContent;
+      navigator.clipboard.writeText(text).then(() => showToast("Console output copied to clipboard"));
+    }
+
+    function populateGlDropdown(rows) {
+      const select = document.getElementById("dbGlFilter");
+      const currentVal = select.value;
+      const segments = Array.from(
+        new Set(rows.map((r) => (r.GL_SEGMENT || "").trim()).filter(Boolean))
+      ).sort();
+
+      select.innerHTML = '<option value="ALL">All GL Segments</option>';
+      segments.forEach((seg) => {
+        const opt = document.createElement("option");
+        opt.value = seg;
+        opt.textContent = seg;
+        select.appendChild(opt);
+      });
+
+      if (segments.includes(currentVal)) select.value = currentVal;
+    }
+
+    function parseSqlTimestamp(tsStr) {
+      if (!tsStr) return null;
+      const normalized = tsStr.trim().replace(" ", "T");
+      const dt = new Date(normalized);
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+
+    function resetDbFilters() {
+      document.getElementById("dbSearchInput").value = "";
+      document.getElementById("dbGlFilter").value = "ALL";
+      document.getElementById("dbFlagFilter").value = "ALL";
+      document.getElementById("dbDateFrom").value = "";
+      document.getElementById("dbDateTo").value = "";
+      applyDbFilters();
+      showToast("Filters reset to all records");
+    }
+
+    function updateKpisForFilteredRows(filteredRows, totalRowsCount) {
+      const schema = (document.getElementById("db_schema").value.trim() || "PIN01").toUpperCase();
+      const table = (document.getElementById("db_table").value.trim() || "AMOUNT_COMPARISON_RESULTS").toUpperCase();
+
+      const glVal = document.getElementById("dbGlFilter").value;
+      const flagVal = document.getElementById("dbFlagFilter").value;
+      const fromVal = document.getElementById("dbDateFrom").value;
+      const toVal = document.getElementById("dbDateTo").value;
+      const searchVal = document.getElementById("dbSearchInput").value.trim();
+
+      const activeCriteria = [];
+      if (glVal !== "ALL") activeCriteria.push(`GL: ${glVal}`);
+      if (flagVal === "DIFF") activeCriteria.push("Flag = 1");
+      if (flagVal === "MATCH") activeCriteria.push("Flag = 0");
+      if (fromVal) activeCriteria.push(`From: ${fromVal.replace("T", " ")}`);
+      if (toVal) activeCriteria.push(`To: ${toVal.replace("T", " ")}`);
+      if (searchVal) activeCriteria.push(`Query: "${searchVal}"`);
+
+      document.getElementById("kpiScopeBadge").textContent =
+        activeCriteria.length ? `Filtered Scope: ${activeCriteria.join(" | ")}` : "Scope: All Records";
+
+      document.getElementById("kpiTableSub").textContent =
+        `${filteredRows.length} of ${totalRowsCount} rows in ${schema}.${table}`;
+      animateCounter(document.getElementById("kpiTotal"), filteredRows.length);
+      document.getElementById("wsDbCount").textContent = `${filteredRows.length}/${totalRowsCount}`;
+
+      let diffs = 0;
+      filteredRows.forEach((r) => {
+        if (r.QUOTE_VS_ESTIMATE_FLAG === "1" || r.QUOTE_VS_CYCLE_FLAG === "1") diffs++;
+      });
+
+      const matched = filteredRows.length - diffs;
+      const passPct = filteredRows.length > 0 ? ((matched / filteredRows.length) * 100).toFixed(1) : "0.0";
+
+      animateCounter(document.getElementById("kpiMatched"), matched);
+      document.getElementById("kpiMatchRate").textContent = `${passPct}% pass rate in selection`;
+      animateCounter(document.getElementById("kpiDiffs"), diffs);
+
+      if (filteredRows.length > 0) {
+        document.getElementById("kpiLastRun").textContent = filteredRows[0].EXECUTION_TIME || "—";
+        document.getElementById("kpiLastAcct").textContent =
+          `Latest: ${filteredRows[0].ACCOUNT_NO} (${filteredRows[0].GL_SEGMENT || "N/A"})`;
+      } else {
+        document.getElementById("kpiLastRun").textContent = "—";
+        document.getElementById("kpiLastAcct").textContent = "No matching rows in current filter";
+      }
+    }
+
+    function applyDbFilters() {
+      const term = document.getElementById("dbSearchInput").value.trim().toLowerCase();
+      const glFilter = document.getElementById("dbGlFilter").value;
+      const flagFilter = document.getElementById("dbFlagFilter").value;
+      const fromStr = document.getElementById("dbDateFrom").value;
+      const toStr = document.getElementById("dbDateTo").value;
+
+      const fromDate = fromStr ? new Date(fromStr) : null;
+      const toDate = toStr ? new Date(toStr) : null;
+
+      const filtered = dbRows.filter((row) => {
+        if (glFilter !== "ALL" && (row.GL_SEGMENT || "").trim() !== glFilter) return false;
+        const hasDiff = row.QUOTE_VS_ESTIMATE_FLAG === "1" || row.QUOTE_VS_CYCLE_FLAG === "1";
+        if (flagFilter === "DIFF" && !hasDiff) return false;
+        if (flagFilter === "MATCH" && hasDiff) return false;
+
+        if (fromDate || toDate) {
+          const execDate = parseSqlTimestamp(row.EXECUTION_TIME);
+          if (!execDate) return false;
+          if (fromDate && execDate < fromDate) return false;
+          if (toDate && execDate > toDate) return false;
+        }
+
+        if (term) {
+          const hay = `${row.ACCOUNT_NO} ${row.GL_SEGMENT} ${row.AAC_SOURCE} ${row.EXECUTION_TIME} ${row.EXECUTION_EPOCH}`.toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+
+      updateKpisForFilteredRows(filtered, dbRows.length);
+
+      document.getElementById("dbCountLabel").textContent =
+        `Showing ${filtered.length} of ${dbRows.length} rows — click any row to inspect logs & sync account`;
+
+      if (!filtered.length) {
+        document.getElementById("dbTableContainer").innerHTML =
+          '<div style="padding:18px; color:var(--muted); font-size:0.85rem;">No database records match the selected filters.</div>';
+        return;
+      }
+
+      let html = "<table><thead><tr>" + (dbColumns || []).map((c) => `<th>${escapeHtml(c)}</th>`).join("") + "</tr></thead><tbody>";
+      filtered.forEach((row) => {
+        const acct = escapeHtml(row.ACCOUNT_NO);
+        const dir = escapeHtml(row.LOG_DIRECTORY);
+        html += `<tr onclick="inspectAccountLogs('${acct}', '${dir}', this)">`;
+        dbColumns.forEach((col) => {
+          const val = row[col] ?? "";
+          if (col.endsWith("_FLAG")) {
+            const cls = val === "1" ? "pill-flag-1" : "pill-flag-0";
+            html += `<td><span class="${cls}">${escapeHtml(val)}</span></td>`;
+          } else if (col === "GL_SEGMENT" && val) {
+            html += `<td><span class="gl-tag">${escapeHtml(val)}</span></td>`;
+          } else {
+            html += `<td>${escapeHtml(val)}</td>`;
+          }
+        });
+        html += "</tr>";
+      });
+      html += "</tbody></table>";
+      document.getElementById("dbTableContainer").innerHTML = html;
+    }
+
+    async function inspectAccountLogs(accountNo, logDir, trElement) {
+      document.querySelectorAll("tbody tr.selected-row").forEach((r) => r.classList.remove("selected-row"));
+      if (trElement) trElement.classList.add("selected-row");
+
+      if (accountNo) {
+        syncAccountAcrossTabs(accountNo, "table");
+      }
+
+      const card = document.getElementById("ws-inspector");
+      card.classList.remove("hidden");
+      document.getElementById("inspectorTitle").textContent = `Account ${accountNo} — Opcode Outputs`;
+      document.getElementById("inspectorMeta").textContent = logDir ? `Directory: ${logDir}` : "No log directory recorded";
+      document.getElementById("quoteOutputPre").textContent = "Loading Quote output...";
+      document.getElementById("cycleOutputPre").textContent = "Loading Cycle Forward + Bill Now output...";
+      document.getElementById("estimateOutputPre").textContent = "Loading Estimate output...";
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      if (!logDir) {
+        const msg = "LOG_DIRECTORY is empty for this record.";
+        document.getElementById("quoteOutputPre").textContent = msg;
+        document.getElementById("cycleOutputPre").textContent = msg;
+        document.getElementById("estimateOutputPre").textContent = msg;
+        return;
+      }
+
+      try {
+        const url = `/api/logs?account_no=${encodeURIComponent(accountNo)}&log_dir=${encodeURIComponent(logDir)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.ok) {
+          document.getElementById("quoteOutputPre").textContent = data.error;
+          document.getElementById("cycleOutputPre").textContent = data.error;
+          document.getElementById("estimateOutputPre").textContent = data.error;
+          return;
+        }
+
+        document.getElementById("quoteFilePath").textContent = data.quote_file ? `File: ${data.quote_file}` : "";
+        document.getElementById("cycleFilePath").textContent = data.cycle_file ? `File: ${data.cycle_file}` : "";
+        document.getElementById("estimateFilePath").textContent = data.estimate_file ? `File: ${data.estimate_file}` : "";
+
+        document.getElementById("quoteOutputPre").textContent = data.quote_output;
+        document.getElementById("cycleOutputPre").textContent = data.cycle_output;
+        document.getElementById("estimateOutputPre").textContent = data.estimate_output;
+        showToast(`Loaded logs & synced account ${accountNo}`);
+      } catch (err) {
+        document.getElementById("quoteOutputPre").textContent = err.toString();
+      }
+    }
+
+    async function loadDbRecords() {
+      const schema = document.getElementById("db_schema").value.trim() || "PIN01";
+      const table = document.getElementById("db_table").value.trim() || "AMOUNT_COMPARISON_RESULTS";
+      const errBox = document.getElementById("dbErrorBox");
+      document.getElementById("dbTableLabel").textContent = `${schema.toUpperCase()}.${table.toUpperCase()}`;
+      errBox.classList.add("hidden");
+
+      try {
+        const res = await fetch(`/api/db?schema=${encodeURIComponent(schema)}&table=${encodeURIComponent(table)}`);
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          errBox.textContent = `Server returned non-JSON response (HTTP ${res.status}): ${rawText.slice(0, 200)}`;
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        if (!data.ok) {
+          errBox.textContent = data.error || `HTTP ${res.status} error`;
+          errBox.classList.remove("hidden");
+          return;
+        }
+        dbColumns = data.columns || [];
+        dbRows = data.rows || [];
+        populateGlDropdown(dbRows);
+        applyDbFilters();
+      } catch (err) {
+        errBox.textContent = err.toString();
+        errBox.classList.remove("hidden");
+      }
+    }
+
+    /* ============================================================
+       ACCOUNT SUMMARY 360° FETCH, MULTI-ACCOUNT PICKER & RENDER
+       ============================================================ */
+    function clearPayDateRange() {
+      document.getElementById("payDateFrom").value = "";
+      document.getElementById("payDateTo").value = "";
+      fetchAccountSummary(selectedTargetSchema, selectedTargetPoid);
+    }
+
+    function togglePayChartType(kind) {
+      payChartKind = kind;
+      document.getElementById("chartTypeBar").classList.toggle("active", kind === "bar");
+      document.getElementById("chartTypeLine").classList.toggle("active", kind === "line");
+      if (currentSummaryData) renderSummaryCharts(currentSummaryData);
+    }
+
+    function setPayChartSeries(mode) {
+      payChartSeriesMode = mode;
+      document.getElementById("chartSeriesBoth").classList.toggle("active", mode === "both");
+      document.getElementById("chartSeriesAmount").classList.toggle("active", mode === "amount");
+      document.getElementById("chartSeriesTax").classList.toggle("active", mode === "tax");
+      if (currentSummaryData) renderSummaryCharts(currentSummaryData);
+    }
+
+    function setOfferFilter(mode) {
+      offerFilterMode = mode;
+      document.getElementById("offerFilterAll").classList.toggle("active", mode === "all");
+      document.getElementById("offerFilterActive").classList.toggle("active", mode === "active");
+      if (currentSummaryData) renderServicesBlock(currentSummaryData);
+    }
+
+    function toggleAllServices() {
+      allServicesExpanded = !allServicesExpanded;
+      document.querySelectorAll(".svc-body").forEach((el) => {
+        el.classList.toggle("hidden", !allServicesExpanded);
+      });
+    }
+
+    function renderOffersColumns(rawProds, rawDiscs) {
+      const prods = offerFilterMode === "active"
+        ? (rawProds || []).filter((p) => String(p.status) === "1")
+        : (rawProds || []);
+      const discs = offerFilterMode === "active"
+        ? (rawDiscs || []).filter((d) => String(d.status) === "1")
+        : (rawDiscs || []);
+
+      return `
+        <div class="offer-cols">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--primary); margin-bottom:8px; text-transform:uppercase;">
+              Purchased Products (${prods.length}${offerFilterMode === "active" ? " Active" : ""})
+            </div>
+            ${prods.length ? prods.map((p) => {
+              const st = formatOfferStatus(p.status);
+              return `
+                <div class="offer-item" onclick="copyText('${escapeHtml(p.product)}', 'Product Name')">
+                  <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <strong>${escapeHtml(p.product || "Unnamed Product")}</strong>
+                    <span class="${st.cls}">${escapeHtml(st.label)}</span>
+                  </div>
+                  ${p.product_descr ? `<div class="offer-descr">${escapeHtml(p.product_descr)}</div>` : ""}
+                  <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">
+                    Deal: ${escapeHtml(p.deal || "—")} &bull; MMC: ${escapeHtml(p.mmc_type || "—")} &bull; PP POID: ${escapeHtml(p.pp_poid)}
+                    ${p.pp_pin ? ` &bull; PIN: <strong style="font-family:monospace;">${escapeHtml(p.pp_pin)}</strong>` : ""}
+                  </div>
+                  <div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">
+                    CFT: ${escapeHtml(p.cft || "—")} &rarr; CTT: ${escapeHtml(p.ctt || "—")}
+                  </div>
+                </div>
+              `;
+            }).join("") : '<div style="font-size:0.8rem; color:var(--muted);">No matching purchased products.</div>'}
+          </div>
+
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--success); margin-bottom:8px; text-transform:uppercase;">
+              Purchased Discounts (${discs.length}${offerFilterMode === "active" ? " Active" : ""})
+            </div>
+            ${discs.length ? discs.map((d) => {
+              const st = formatOfferStatus(d.status);
+              return `
+                <div class="offer-item" onclick="copyText('${escapeHtml(d.discount)}', 'Discount Name')">
+                  <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <strong>${escapeHtml(d.discount || "Unnamed Discount")}</strong>
+                    <span class="${st.cls}">${escapeHtml(st.label)}</span>
+                  </div>
+                  ${d.discount_descr ? `<div class="offer-descr">${escapeHtml(d.discount_descr)}</div>` : ""}
+                  <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">
+                    PD POID: ${escapeHtml(d.pd_poid)}
+                  </div>
+                  <div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">
+                    CST: ${escapeHtml(d.cst || "—")} &rarr; CET: ${escapeHtml(d.cet || "—")}
+                  </div>
+                </div>
+              `;
+            }).join("") : '<div style="font-size:0.8rem; color:var(--muted);">No matching purchased discounts.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderServiceProfilesSection(s, matchedSchema) {
+      const promos = s.promo_profiles || [];
+      const cps    = s.change_plan_profiles || [];
+      const lls    = s.lifeline_profiles || [];
+      if (!promos.length && !cps.length && !lls.length) return "";
+
+      let html = `
+        <div style="margin-bottom:14px;">
+          <div style="font-size:0.76rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:8px;">
+            Service-Level Profiles (${promos.length + cps.length + lls.length}) &mdash; Churn / FCOT, DCOT, Change Plan &amp; Lifeline
+          </div>
+          <div class="profile-cards-grid">
+      `;
+
+      promos.forEach((pp) => {
+        html += `
+          <div class="profile-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <strong>${escapeHtml(pp.name || "Churn / FCOT Promo Profile")}</strong>
+              <span class="gl-tag">${escapeHtml(pp.consumption_rule || "PROMO")}</span>
+            </div>
+            <div><span style="color:var(--muted);">Disc Code / Name:</span> <strong>${escapeHtml(pp.disc_code || "—")}</strong> (${escapeHtml(pp.disc_name || "—")})</div>
+            <div><span style="color:var(--muted);">Count / Last Count:</span> <strong>${escapeHtml(pp.count || "0")} / ${escapeHtml(pp.last_count || "0")}</strong></div>
+            <div><span style="color:var(--muted);">Discount / Percent:</span> <strong>$${escapeHtml(pp.discount || "0")} / ${escapeHtml(formatPercent(pp.percent))}</strong></div>
+            ${pp.valid_to ? `<div><span style="color:var(--muted);">Valid To:</span> <strong>${escapeHtml(pp.valid_to)}</strong></div>` : ""}
+            ${pp.help_string ? `<div style="color:var(--muted); margin-top:3px;">${escapeHtml(pp.help_string)}</div>` : ""}
+          </div>
+        `;
+      });
+
+      cps.forEach((cp) => {
+        html += `
+          <div class="profile-card" style="border-left-color: var(--warn);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <strong>${escapeHtml(cp.name || "Change Plan Profile")}</strong>
+              <span class="pill-warn">Status: ${escapeHtml(cp.status || "—")}</span>
+            </div>
+            <div><span style="color:var(--muted);">Current Plan:</span> <strong>${escapeHtml(cp.current_plan || "—")}</strong></div>
+            <div><span style="color:var(--muted);">New Plan:</span> <strong>${escapeHtml(cp.new_plan || "—")}</strong></div>
+            <div><span style="color:var(--muted);">Window:</span> <strong>${escapeHtml(cp.start_t || "—")} &rarr; ${escapeHtml(cp.end_t || "—")}</strong></div>
+          </div>
+        `;
+      });
+
+      lls.forEach((ll) => {
+        html += `
+          <div class="profile-card" style="border-left-color: var(--success);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <strong>${escapeHtml(ll.name || "Lifeline Profile")}</strong>
+              <span class="pill-flag-0">LIFELINE</span>
+            </div>
+            <div><span style="color:var(--muted);">Profile POID:</span> <strong>${escapeHtml(ll.profile_poid)}</strong> &bull; Created: ${escapeHtml(ll.created_dt || "—")}</div>
+            ${ll.details ? `<div style="margin-top:4px; word-break:break-word;">${escapeHtml(ll.details)}</div>` : ""}
+          </div>
+        `;
+      });
+
+      html += `</div></div>`;
+      return html;
+    }
+
+    function showPaymentLineItems(payIndex, trEl, shouldScroll = true) {
+      if (!currentSummaryData || !currentSummaryData.payments) return;
+      const pay = currentSummaryData.payments[payIndex];
+      if (!pay) return;
+      ensurePaymentEbi(pay.pay_poid);      
+
+      const body = document.getElementById("secPaymentsBody");
+      const chev = document.getElementById("chevPayments");
+      if (body && body.classList.contains("hidden")) {
+        body.classList.remove("hidden");
+        if (chev) chev.classList.remove("collapsed");
+      }
+
+      const tableRows = document.querySelectorAll("#sumPaymentsTableWrap tbody tr");
+      tableRows.forEach((r) => r.classList.remove("selected-row"));
+      const targetRow = trEl || tableRows[payIndex];
+      if (targetRow) targetRow.classList.add("selected-row");
+
+      const drawer = document.getElementById("payLineItemDrawer");
+      drawer.classList.remove("hidden");
+      const items = Array.isArray(pay.items) ? pay.items : [];
+      const impacts = Array.isArray(pay.bal_impacts) ? pay.bal_impacts : [];
+      const matchedSchema = currentSummaryData.matched_schema || "BRMT";
+      const stInfo = formatPaymentStatus(pay.status);
+      const isErrDescrBad = pay.error_descr && pay.error_descr.toUpperCase() !== "SUCCESS";
+
+      let html = `
+        <div class="toolbar" style="margin-bottom:10px;">
+          <div>
+            <strong style="font-size:0.92rem; color:var(--primary);">
+              Transaction Line-Level Details &amp; Balance Impacts &mdash; ${escapeHtml(pay.trans_id || pay.pay_poid)}
+            </strong>
+            <div style="font-size:0.76rem; color:var(--muted);">
+              Created: ${escapeHtml(pay.created_dt)} &bull; Channel: <strong>${escapeHtml(formatChannelId(pay.channel_id))}</strong> &bull;
+              Order Type: <strong>${escapeHtml(pay.order_type || "—")}</strong> &bull; Cash Type: ${escapeHtml(pay.cash_type || "—")}
+            </div>
+          </div>
+          <div class="toolbar-actions">
+            <span class="${stInfo.cls} status-hover-pill" title="${escapeHtml(stInfo.desc)}">${escapeHtml(stInfo.desc)}</span>
+            <button type="button" class="sec-btn compact"
+                    onclick="document.getElementById('payLineItemDrawer').classList.add('hidden')">
+              Close
+            </button>
+          </div>
+        </div>
+
+        <div class="svc-meta-strip" style="margin-bottom:12px;">
+          <div><span style="color:var(--muted);">CS Amount:</span> <strong>$${escapeHtml(pay.cs_amount)}</strong></div>
+          <div><span style="color:var(--muted);">Auth Amount:</span> <strong>$${escapeHtml(pay.auth_amount)}</strong></div>
+          <div><span style="color:var(--muted);">Due / Adjusted:</span> <strong>$${escapeHtml(pay.due)} / $${escapeHtml(pay.adjusted)}</strong></div>
+          <div><span style="color:var(--muted);">CS Tax (Mand / Other):</span> <strong>$${escapeHtml(pay.cs_tax_amount)} ($${escapeHtml(pay.tax_mandatory)} / $${escapeHtml(pay.tax_other)})</strong></div>
+          <div><span style="color:var(--muted);">Order Type:</span> <strong>${escapeHtml(pay.order_type || "—")}</strong></div>
+          <div><span style="color:var(--muted);">Channel ID:</span> <strong>${escapeHtml(formatChannelId(pay.channel_id))}</strong></div>
+          <div><span style="color:var(--muted);">Merchant Ref Num:</span> <strong style="font-family:monospace;">${escapeHtml(pay.merchantrefnum || "—")}</strong></div>
+          <div class="ics-apps-cell"><span style="color:var(--muted);">ICS Applications:</span> <strong>${escapeHtml(pay.ics_applications || "—")}</strong></div>
+          <div><span style="color:var(--muted);">Reason Code:</span> <strong>${escapeHtml(pay.reason_code || "—")}</strong></div>
+          <div><span style="color:var(--muted);">Refund Reason:</span> <strong>${escapeHtml(pay.refund_reason || "—")}</strong></div>
+          <div><span style="color:var(--muted);">Error Descr:</span> <strong style="color:${isErrDescrBad ? "var(--danger)" : (pay.error_descr ? "var(--success)" : "inherit")};">${escapeHtml(pay.error_descr || "—")}</strong></div>
+          <div><span style="color:var(--muted);">Zip / Geocode:</span> <strong>${escapeHtml(pay.zip || "—")} / ${escapeHtml(pay.geocode || "—")}</strong></div>
+        </div>
+      `;
+
+      // 1. Line Items from TF_PAYMENT_REQUEST_ITEM_T
+      html += `<div style="font-size:0.76rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin:10px 0 4px 0;">
+        Payment Request Line Items (${items.length})
+      </div>`;
+
+      if (!items.length) {
+        html += `<div style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">No line-level records found in ${escapeHtml(matchedSchema)}.TF_PAYMENT_REQUEST_ITEM_T for this transaction.</div>`;
+      } else {
+        const itemCols = [
+          "Login (MDN)", "Service Status", "Service POID", "Item POID", "Base Amount", "LL Disc Amt", "Oth Disc Amt",
+          "Mandatory Tax", "Tax Other", "Total Taxes", "Total Amount"
+        ];
+        html += `<div class="table-wrap" style="margin-top:6px; margin-bottom:14px;"><table><thead><tr>` +
+          itemCols.map((c) => `<th>${c}</th>`).join("") + `</tr></thead><tbody>`;
+        items.forEach((it) => {
+          const svcSt = formatServiceStatus(it.serv_status);
+          html += `
+            <tr>
+              <td><strong>${escapeHtml(it.login || "—")}</strong></td>
+              <td><span class="${svcSt.cls}">${escapeHtml(svcSt.label)}</span></td>
+              <td style="font-family:monospace;">${escapeHtml(it.serv_poid || "—")}</td>
+              <td style="font-family:monospace;">${escapeHtml(it.item_obj_id0 || "—")}</td>
+              <td>$${escapeHtml(it.base_amount)}</td>
+              <td style="color:var(--warn);">-$${escapeHtml(it.ll_disc_amt)}</td>
+              <td style="color:var(--warn);">-$${escapeHtml(it.oth_disc_amt)}</td>
+              <td>$${escapeHtml(it.tot_mandatory_tax)}</td>
+              <td>$${escapeHtml(it.tax_other)}</td>
+              <td>$${escapeHtml(it.total_taxes)}</td>
+              <td style="font-weight:700; color:var(--success);">$${escapeHtml(it.total_amount)}</td>
+            </tr>
+          `;
+        });
+        html += "</tbody></table></div>";
+      }
+
+      // 2. Event Balance Impacts mapped via bill_obj_id0 -> item_t.poid_id0 -> event_bal_impacts_t.item_obj_id0
+      const billPoid = impacts.length && impacts[0].bill_obj_id0 ? ` (Bill POID: ${impacts[0].bill_obj_id0})` : "";
+      html += `<div style="font-size:0.76rem; font-weight:700; color:var(--success); text-transform:uppercase; margin:10px 0 4px 0;">
+        Event Balance Impacts via Bill &rarr; Item POID (${impacts.length})${escapeHtml(billPoid)} &mdash; Line Items &amp; Separate Tax Item
+      </div>`;
+
+      if (!impacts.length && summarySectionErrors.payment_ebi) {
+        html += `<div style="font-size:0.82rem; color:var(--danger);">Balance impacts could not be loaded: ${escapeHtml(summarySectionErrors.payment_ebi)}</div>`;
+      } else if (!impacts.length && !pay.ebiLoaded) {
+        html += `<div style="font-size:0.82rem; color:var(--muted);">Loading balance impacts...</div>`;
+      } else if (!impacts.length) {
+        html += `<div style="font-size:0.82rem; color:var(--muted);">No matching balance impacts found in ${escapeHtml(matchedSchema)}.EVENT_BAL_IMPACTS_T for this bill.</div>`;
+      } else {
+        const ebiCols = ["Bill POID", "Item POID", "Item Type", "Service / Item", "Impact Type", "Usage Type", "Amount", "Deal / Rate Tag", "Discount Info", "Percent"];
+        html += `<div class="table-wrap" style="margin-top:6px;"><table><thead><tr>` +
+          ebiCols.map((c) => `<th>${c}</th>`).join("") + `</tr></thead><tbody>`;
+        impacts.forEach((ebi) => {
+          const isTaxItem = (ebi.item_type || "").toLowerCase().includes("tax") || ebi.impact === "TAX";
+          const impCls = ebi.impact === "DISCOUNT" ? "pill-flag-0" : (isTaxItem ? "pill-warn" : "gl-tag");
+          html += `
+            <tr>
+              <td style="font-family:monospace;">${escapeHtml(ebi.bill_obj_id0 || "—")}</td>
+              <td style="font-family:monospace;">${escapeHtml(ebi.item_obj_id0 || "—")}</td>
+              <td><span class="${isTaxItem ? "pill-warn" : "gl-tag"}">${escapeHtml(ebi.item_type || "—")}</span></td>
+              <td><strong>${escapeHtml(ebi.login || "—")}</strong></td>
+              <td><span class="${impCls}">${escapeHtml(ebi.impact)}</span></td>
+              <td>${escapeHtml(ebi.usage_type || "—")}</td>
+              <td style="font-weight:700;">$${escapeHtml(ebi.amount)}</td>
+              <td>${escapeHtml(ebi.deal || "—")}</td>
+              <td>${escapeHtml(ebi.discount || "—")}</td>
+              <td>${escapeHtml(formatPercent(ebi.percent))}</td>
+            </tr>
+          `;
+        });
+        html += "</tbody></table></div>";
+      }
+
+      drawer.innerHTML = html;
+      if (shouldScroll) {
+        drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function renderCandidateAccounts(candidates) {
+      document.getElementById("sumEmptyState").classList.add("hidden");
+      document.getElementById("sumContentArea").classList.add("hidden");
+      const card = document.getElementById("sumMultiAccountCard");
+      card.classList.remove("hidden");
+      document.getElementById("sumMultiTitle").textContent =
+        `Multiple Accounts Found (${candidates.length}) — Select One to Inspect`;
+
+      document.getElementById("sumCandidateGrid").innerHTML = candidates.map((c) => `
+        <div class="candidate-card" onclick="selectCandidateAccount('${escapeHtml(c.schema)}', '${escapeHtml(c.account_poid)}', '${escapeHtml(c.account_no)}')">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <span class="gl-tag">${escapeHtml(c.schema)}</span>
+            <span class="pill-flag-0">${escapeHtml(c.gl_segment || "N/A")}</span>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:1.05rem; font-weight:800; color:var(--text);">
+            ${escapeHtml(c.account_no)}
+          </div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">
+            AAC Source: <strong>${escapeHtml(c.aac_source || "—")}</strong>
+          </div>
+          <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;">
+            Account POID: ${escapeHtml(c.account_poid)} &bull; Created: ${escapeHtml(c.created_dt || "—")}
+          </div>
+          <div style="margin-top:10px; font-size:0.78rem; font-weight:700; color:var(--primary);">
+            View Full 360° Details &#8594;
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectCandidateAccount(schema, accountPoid, accountNo) {
+      selectedTargetSchema = schema;
+      selectedTargetPoid = accountPoid;
+      if (accountNo) {
+        syncAccountAcrossTabs(accountNo, "summary");
+      }
+      fetchAccountSummary(schema, accountPoid);
+    }
+
+    async function readApiResponse(res) {
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (err) {
+        throw new Error(`API returned HTTP ${res.status} instead of JSON: ${text.slice(0, 160)}`);
+      }
+    }
+
+    async function fetchAccountSummary(forceSchema = "", forcePoid = "") {
+      const lookupType = document.getElementById("sumLookupType").value;
+      const lookupVal  = document.getElementById("sumLookupValue").value.trim();
+      const fromDate   = document.getElementById("payDateFrom").value;
+      const toDate     = document.getElementById("payDateTo").value;
+      const errBox     = document.getElementById("sumErrorBox");
+      const btn        = document.getElementById("sumFetchBtn");
+
+      errBox.classList.add("hidden");
+      if (!lookupVal && !forcePoid) {
+        errBox.textContent = "Please enter a lookup identifier value.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (!forceSchema && !forcePoid) {
+        selectedTargetSchema = "";
+        selectedTargetPoid = "";
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Searching Schemas...";
+
+      try {
+        const qs = new URLSearchParams({
+          type: lookupType,
+          value: lookupVal,
+          from_date: fromDate,
+          to_date: toDate,
+          section: "core"
+        });
+        if (forceSchema) qs.set("schema", forceSchema);
+        if (forcePoid) qs.set("account_poid", forcePoid);
+
+        const res = await fetch(`/api/account-summary?${qs.toString()}`);
+        const data = await readApiResponse(res);
+
+        if (!data.ok) {
+          errBox.textContent = data.error || "Failed to fetch account summary.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        if (data.multiple && Array.isArray(data.candidates)) {
+          renderCandidateAccounts(data.candidates);
+          showToast(`Found ${data.candidates.length} matching accounts — select one to view details`);
+          return;
+        }
+
+        document.getElementById("sumMultiAccountCard").classList.add("hidden");
+        currentSummaryData = data;
+        summarySectionsLoaded.clear();
+        Object.keys(summarySectionPromises).forEach((key) => delete summarySectionPromises[key]);
+        summaryRequestToken += 1;
+        Object.keys(summarySectionErrors).forEach((key) => delete summarySectionErrors[key]);
+        selectedTargetSchema = data.matched_schema || "";
+        selectedTargetPoid = data.identity ? data.identity.account_poid : "";
+        lastFetchedSummaryAcct = data.identity.account_no || lookupVal;
+
+        if (data.identity && data.identity.account_no) {
+          syncAccountAcrossTabs(data.identity.account_no, "summary");
+        }
+
+        renderAccountSummary(data);
+        showToast(`Loaded account ${data.identity.account_no} from schema ${data.matched_schema}`);
+      } catch (err) {
+        errBox.textContent = err.toString();
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "&#128269; Fetch Account Summary";
+      }
+    }
+
+    function ensureSummarySection(bodyId) {
+      if ((bodyId === "secPaymentsBody" || bodyId === "secChartsBody") &&
+          currentSummaryData && (currentSummaryData.payments || []).length) {
+        ensurePaymentEbi(currentSummaryData.payments[0].pay_poid);
+      }
+    }
+
+    function ensurePaymentEbi(payPoid) {
+      if (!payPoid || !currentSummaryData?.identity) return;
+      const pay = (currentSummaryData.payments || []).find((p) => p.pay_poid === payPoid);
+      if (!pay || pay.ebiLoaded || pay.ebiLoading) return;
+
+      pay.ebiLoading = true;
+      const id = currentSummaryData.identity;
+      const tok = summaryRequestToken;
+      const qs = new URLSearchParams({
+        type: "account_no", value: id.account_no || "",
+        schema: currentSummaryData.matched_schema || "", account_poid: id.account_poid || "",
+        pay_poid: payPoid, section: "payment_ebi"
+      });
+
+      fetch(`/api/account-summary?${qs}`)
+        .then(readApiResponse)
+        .then((data) => {
+          if (!data.ok) throw new Error(data.error || "Failed to load balance impacts.");
+          if (tok !== summaryRequestToken) return;
+          pay.bal_impacts = data.payment_bal_impacts || [];
+          pay.ebiLoaded = true;
+          const idx = currentSummaryData.payments.findIndex((p) => p.pay_poid === payPoid);
+          if (idx >= 0) showPaymentLineItems(idx, null, false);
+        })
+        .catch((err) => { if (tok === summaryRequestToken) summarySectionErrors.payment_ebi = err.message; })
+        .finally(() => { pay.ebiLoading = false; });
+    }
+
+    function renderServicesBlock(data) {
+      const matchedSchema = data.matched_schema || "BRMT";
+      const services = Array.isArray(data.services) ? data.services : [];
+      const activeSvcCount = data.active_service_count ?? 0;
+      const totalSvcCount  = data.total_service_count ?? 0;
+
+      document.getElementById("sumSvcHeaderCount").textContent = `${activeSvcCount} Active / ${totalSvcCount} Total`;
+      if (!services.length) {
+        document.getElementById("sumServicesContainer").innerHTML =
+          '<div style="color:var(--muted); font-size:0.85rem;">No services found on this account.</div>';
+        return;
+      }
+
+      let lineIdx = 0;
+      document.getElementById("sumServicesContainer").innerHTML = services.map((s) => {
+        const isSub = Boolean(s.is_subscription);
+        if (!isSub) lineIdx += 1;
+
+        const stInfo = formatServiceStatus(s.status);
+        const prods = s.products || [];
+        const discs = s.discounts || [];
+        const sEnrolls = s.enrollments || [];
+        const attachedPlans = s.attached_plans || [];
+        const activePins = s.active_pins || [];
+        const isTbv = (s.brand_ext || "").toUpperCase() === "TBV";
+        const pauseVal = String(s.pause_renewal_flag ?? "").trim();
+        const clfy = s.clfy || {};
+
+        const brmSedDate  = extractDateOnly(clfy.brm_sed || s.sed);
+        const clfySedDate = extractDateOnly(clfy.clfy_sed);
+        const sedMismatch = !isSub && clfySedDate !== "N/A" && brmSedDate !== "N/A" && clfySedDate !== brmSedDate;
+
+        return `
+          <div class="svc-card ${isSub ? "is-subscription" : (s.plan_category === "VAS" || s.plan_category === "PERK" ? "is-vas" : "")} ${sedMismatch ? "sed-mismatch" : ""}">
+            <div class="svc-header" onclick="this.nextElementSibling.classList.toggle('hidden')">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                ${isSub
+                  ? '<span class="gl-tag">SUBSCRIPTION (GROUP)</span>'
+                  : `<span class="gl-tag">#${lineIdx} &bull; ${escapeHtml(s.brand_ext || "BASE")}</span>`}
+                ${s.plan_category === "VAS" ? '<span class="pill-warn">VAS PLAN</span>' : ""}
+                ${s.plan_category === "PERK" ? '<span class="pill-warn">PERK PLAN</span>' : ""}
+                ${s.plan_category === "ASSURANT" ? '<span class="pill-assurant">ASSURANT PLAN</span>' : ""}
+                ${attachedPlans.length ? `<span class="pill-assurant">+${attachedPlans.length} Attached Plan(s)</span>` : ""}
+                <strong style="font-size:0.95rem;">${escapeHtml(s.login || s.serv_poid)}</strong>
+                <span style="font-size:0.78rem; color:var(--muted);">Service POID: ${escapeHtml(s.serv_poid)} (${escapeHtml(s.poid_type || "")})</span>
+                <span class="${stInfo.cls}">${escapeHtml(stInfo.label)}</span>
+                ${activePins.length ? `<span class="gl-tag" style="font-family:monospace;" onclick="event.stopPropagation(); copyText('${escapeHtml(activePins.join(", "))}', 'Active PIN')">Active PIN: ${escapeHtml(activePins.join(", "))}</span>` : ""}
+                ${sedMismatch ? '<span class="sed-mismatch-pill">&#9888; BRM / CLFY SED MISMATCH</span>' : ""}
+                ${isTbv && pauseVal !== "" ? `
+                  <span class="${pauseVal === "1" ? "pill-flag-1" : "pill-flag-0"}">
+                    Pause Renewal: ${escapeHtml(pauseVal)}
+                  </span>
+                ` : ""}
+                ${sEnrolls.length ? `<span class="gl-tag">Enrolled (${escapeHtml(sEnrolls[0].e_status)})</span>` : ""}
+              </div>
+              <div style="font-size:0.8rem; color:var(--muted); white-space:nowrap;">
+                ${prods.length} Product(s) &bull; ${discs.length} Discount(s) &#9662;
+              </div>
+            </div>
+            <div class="svc-body">
+              <div class="svc-meta-strip">
+                <div><span style="color:var(--muted);">Service Type:</span> <strong>${escapeHtml(s.poid_type || "—")}</strong></div>
+                <div><span style="color:var(--muted);">Bal Grp:</span> <strong>${escapeHtml(s.bal_grp || "—")}</strong> ${s.bal_grp_name ? `(${escapeHtml(s.bal_grp_name)})` : ""}</div>
+                <div><span style="color:var(--muted);">PayInfo:</span> <strong>${escapeHtml(s.payinfo || "—")}</strong> ${s.debit_num ? `(${escapeHtml(s.card_type || "")} ${escapeHtml(s.debit_num)})` : ""}</div>
+                <div><span style="color:var(--muted);">BillInfo:</span> <strong>${escapeHtml(s.billinfo || "—")}</strong> ${s.bill_info_id ? `(${escapeHtml(s.bill_info_id)})` : ""}</div>
+                ${activePins.length ? `<div><span style="color:var(--muted);">Active Product PIN:</span> <strong style="font-family:monospace;">${escapeHtml(activePins.join(", "))}</strong></div>` : ""}
+                <div><span style="color:var(--muted);">BRM SED (Date):</span> <strong>${escapeHtml(brmSedDate)}</strong></div>
+                <div>
+                  <span style="color:var(--muted);">CLFY SED (Date):</span>
+                  <strong style="color:${sedMismatch ? "var(--danger)" : "inherit"};">${escapeHtml(clfySedDate)}</strong>
+                  ${clfySedDate !== "N/A" && brmSedDate !== "N/A" ? (
+                    sedMismatch
+                      ? '<span class="pill-flag-1" style="margin-left:4px;">MISMATCH</span>'
+                      : '<span class="pill-flag-0" style="margin-left:4px;">MATCH</span>'
+                  ) : ""}
+                  ${clfy.part_status ? `<span class="gl-tag" style="margin-left:4px;">${escapeHtml(clfy.part_status)}</span>` : ""}
+                </div>
+                <div><span style="color:var(--muted);">Charged To (CTT):</span> <strong>${escapeHtml(s.ctt || "N/A")}</strong></div>
+                <div><span style="color:var(--muted);">Line Number:</span> <strong>${escapeHtml(s.line_number || "N/A")}</strong></div>
+                <div><span style="color:var(--muted);">Promo Group:</span> <strong>${escapeHtml(s.promo_group || "N/A")}</strong></div>
+                ${s.source_login ? `<div><span style="color:var(--muted);">Source Login:</span> <strong>${escapeHtml(s.source_login)}</strong></div>` : ""}
+                ${isTbv ? `<div><span style="color:var(--muted);">TBV Pause Renewal Flag:</span> <strong>${escapeHtml(pauseVal !== "" ? pauseVal : "N/A")}</strong></div>` : ""}
+                <div><span style="color:var(--muted);">ESN (x_service_id):</span> <strong style="font-family:monospace; cursor:pointer;" onclick="copyText('${escapeHtml(clfy.x_service_id || "")}', 'ESN')">${escapeHtml(clfy.x_service_id || "N/A")}</strong></div>
+                <div><span style="color:var(--muted);">CLFY ICCID:</span> <strong style="font-family:monospace; cursor:pointer;" onclick="copyText('${escapeHtml(clfy.x_iccid || "")}', 'ICCID')">${escapeHtml(clfy.x_iccid || "N/A")}</strong></div>
+              </div>
+
+              ${sEnrolls.length ? `
+                <div style="margin-bottom:14px; padding:10px 12px; background:var(--accent-soft); border:1px solid var(--border); border-radius:8px; font-size:0.8rem;">
+                  <strong style="color:var(--primary);">Service-Level Enrollment (${escapeHtml(matchedSchema)}.ENROLLMENT_T):</strong>
+                  ${sEnrolls.map((se) => `
+                    <span style="margin-left:10px;">
+                      Status: <strong>${escapeHtml(se.e_status)}</strong> &bull;
+                      Vendor: <strong>${escapeHtml(se.aac_vendor || "—")}</strong> &bull;
+                      Reason: <strong>${escapeHtml(se.reason_code || "—")}</strong>
+                    </span>
+                  `).join("")}
+                </div>
+              ` : ""}
+
+              ${renderServiceProfilesSection(s, matchedSchema)}
+
+              ${renderOffersColumns(prods, discs)}
+
+              ${attachedPlans.length ? `
+                <div style="margin-top:16px;">
+                  <div style="font-size:0.78rem; font-weight:700; color:var(--info-purple); text-transform:uppercase; margin-bottom:8px;">
+                    Attached Assurant / VAS / Perk Plan(s) &mdash; Linked to Line (${escapeHtml(s.login)})
+                  </div>
+                  ${attachedPlans.map((asvc) => {
+                    const ast = formatServiceStatus(asvc.status);
+                    const cat = asvc.plan_category || "ATTACHED";
+                    const isVasOrPerk = cat === "VAS" || cat === "PERK";
+                    const pillCls = isVasOrPerk ? "pill-warn" : "pill-assurant";
+                    const subPins = asvc.active_pins || [];
+                    return `
+                      <div class="attached-plan-box ${isVasOrPerk ? "is-vas-box" : ""}">
+                        <div class="attached-plan-header" onclick="this.nextElementSibling.classList.toggle('hidden')">
+                          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span class="${pillCls}">${escapeHtml(cat)}</span>
+                            <strong>${escapeHtml(asvc.login || asvc.serv_poid)}</strong>
+                            <span style="font-size:0.76rem; color:var(--muted);">Service POID: ${escapeHtml(asvc.serv_poid)} (${escapeHtml(asvc.poid_type || "")})</span>
+                            <span class="${ast.cls}">${escapeHtml(ast.label)}</span>
+                            ${subPins.length ? `<span class="gl-tag" style="font-family:monospace;">PIN: ${escapeHtml(subPins.join(", "))}</span>` : ""}
+                          </div>
+                          <span style="font-size:0.76rem; color:var(--muted);">
+                            ${asvc.source_login ? `Source Login: <strong>${escapeHtml(asvc.source_login)}</strong>` : `Login: <strong>${escapeHtml(asvc.login)}</strong>`} &#9662;
+                          </span>
+                        </div>
+                        <div class="attached-plan-body">
+                          <div class="svc-meta-strip">
+                            <div><span style="color:var(--muted);">${escapeHtml(cat)} Service POID:</span> <strong>${escapeHtml(asvc.serv_poid)}</strong></div>
+                            <div><span style="color:var(--muted);">Associated Line Login:</span> <strong>${escapeHtml(asvc.source_login || asvc.login)}</strong></div>
+                            <div><span style="color:var(--muted);">Bal Grp / PayInfo:</span> <strong>${escapeHtml(asvc.bal_grp || "—")} / ${escapeHtml(asvc.payinfo || "—")}</strong></div>
+                            <div><span style="color:var(--muted);">Service End Date (SED):</span> <strong>${escapeHtml(extractDateOnly(asvc.sed))}</strong></div>
+                            <div><span style="color:var(--muted);">CLFY SED (Date):</span> <strong>${escapeHtml(extractDateOnly((asvc.clfy || {}).clfy_sed))}</strong> ${(asvc.clfy || {}).part_status ? `<span class="gl-tag">${escapeHtml(asvc.clfy.part_status)}</span>` : ""}</div>
+                            <div><span style="color:var(--muted);">ESN (x_service_id):</span> <strong style="font-family:monospace;">${escapeHtml((asvc.clfy || {}).x_service_id || "N/A")}</strong></div>
+                            <div><span style="color:var(--muted);">CLFY ICCID:</span> <strong style="font-family:monospace;">${escapeHtml((asvc.clfy || {}).x_iccid || "N/A")}</strong></div>
+                            <div><span style="color:var(--muted);">Charged To (CTT):</span> <strong>${escapeHtml(asvc.ctt || "N/A")}</strong></div>
+                          </div>
+                          ${renderServiceProfilesSection(asvc, matchedSchema)}
+                          ${renderOffersColumns(asvc.products || [], asvc.discounts || [])}
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAccountSummary(data) {
+      document.getElementById("sumEmptyState").classList.add("hidden");
+      document.getElementById("sumContentArea").classList.remove("hidden");
+      document.getElementById("payLineItemDrawer").classList.add("hidden");
+
+      const id = data.identity || {};
+      const matchedSchema = data.matched_schema || id.matched_schema || "BRMT";
+      const allFlat = data.all_services_flat || [];
+      const countableFlat = allFlat.filter((s) => !s.is_subscription);
+      const payments = data.payments || [];
+      const enrollProfiles = data.enrollment_profiles || [];
+      const svcEnrollments = data.service_enrollments || [];
+      const cashLogs = data.cash_balance_logs || [];
+      const nsaJobs = data.nsa_jobs || [];
+
+      const activeSvcCount = data.active_service_count ?? countableFlat.filter((s) => s.status === "10100").length;
+      const totalSvcCount  = data.total_service_count ?? countableFlat.length;
+      const totalProds = allFlat.reduce((acc, s) => acc + (s.products ? s.products.length : 0), 0);
+      const totalDiscs = allFlat.reduce((acc, s) => acc + (s.discounts ? s.discounts.length : 0), 0);
+      const totalPaid  = payments.reduce((acc, p) => acc + (parseFloat(p.cs_amount) || 0), 0);
+
+      // KPIs with animated counters
+      document.getElementById("sumKpiAcctNo").textContent = id.account_no || "—";
+      document.getElementById("sumKpiAac").textContent = `Schema: ${matchedSchema} • AAC: ${id.aac_source || "—"}`;
+      document.getElementById("sumKpiGl").textContent = id.gl_segment || "—";
+      document.getElementById("sumKpiCreated").textContent = `Created: ${id.created_dt || "—"}`;
+      animateCounter(document.getElementById("sumKpiServices"), activeSvcCount, "", " Active", 0);
+      document.getElementById("sumKpiOffers").textContent =
+        `of ${totalSvcCount} total services • ${totalProds} Products • ${totalDiscs} Discounts`;
+
+      if (data.cash_balance !== undefined && data.cash_balance !== null && data.cash_balance !== "") {
+        animateCounter(document.getElementById("sumKpiCashBal"), parseFloat(data.cash_balance), "$", "", 2);
+      } else {
+        document.getElementById("sumKpiCashBal").textContent = "N/A";
+      }
+      document.getElementById("sumKpiCashLogs").textContent = `${cashLogs.length} MTA log entries`;
+
+      animateCounter(document.getElementById("sumKpiPayTotal"), totalPaid, "$", "", 2);
+      document.getElementById("sumKpiPayCount").textContent = `Across ${payments.length} recent payment(s)`;
+
+      document.getElementById("sumMatchedSchemaBadge").textContent = `SCHEMA: ${matchedSchema}`;
+
+      // Identity & Card Tiles
+      const tiles = [
+        { lbl: "Account Number", val: id.account_no, sub: `${matchedSchema}.ACCOUNT_T` },
+        { lbl: "AAC Source", val: id.aac_source, sub: "Account Source Identifier" },
+        { lbl: "Account POID", val: id.account_poid, sub: "a.poid_id0" },
+        { lbl: "Service POID", val: id.serv_poid, sub: id.login ? `Login: ${id.login}` : "service_t.poid_id0" },
+        { lbl: "GL Segment", val: id.gl_segment, sub: "Brand / Ledger Segment" },
+        { lbl: "Account Created (a.created_t)", val: id.created_dt, sub: `Epoch: ${id.created_epoch || "—"}` },
+        { lbl: "Debit Card (payinfo_cc_t)", val: id.debit_num, sub: id.card_type ? `Card Type: ${id.card_type}` : `${matchedSchema}.PAYINFO_CC_T` }
+      ];
+
+      document.getElementById("sumPoidGrid").innerHTML = tiles.map((t) => `
+        <div class="poid-box" onclick="copyText('${escapeHtml(t.val)}', '${escapeHtml(t.lbl)}')">
+          <div class="p-lbl">
+            <span>${escapeHtml(t.lbl)}</span>
+            <span class="copy-hint">COPY</span>
+          </div>
+          <div class="p-val">${escapeHtml(t.val || "—")}</div>
+          <div class="p-sub">${escapeHtml(t.sub || "")}</div>
+        </div>
+      `).join("");
+
+      // Services Block
+      renderServicesBlock(data);
+
+      // Payments Table (Status Description placed AFTER amounts)
+      if (data.payments === undefined) {
+        document.getElementById("sumPaymentsTableWrap").innerHTML = summarySectionErrors.payments
+          ? `<div style="padding:16px; color:var(--danger); font-size:0.84rem;">Payments could not be loaded: ${escapeHtml(summarySectionErrors.payments)}</div>`
+          : '<div style="padding:16px; color:var(--muted); font-size:0.84rem;">Loading payments...</div>';
+      } else if (!payments.length) {
+        document.getElementById("sumPaymentsTableWrap").innerHTML =
+          `<div style="padding:16px; color:var(--muted); font-size:0.84rem;">No ${escapeHtml(matchedSchema)}.TF_PAYMENT_REQUEST_T records found in the selected date range.</div>`;
+      } else {
+        const payCols = [
+          "Created (Toronto)", "Trans ID", "Order Type", "Channel", "Status", "Reason Code",
+          "CS Amount", "Auth", "Due", "Adjusted", "CS Tax", "Tax Mand", "Tax Other",
+          "Status Description", "Merchant Ref", "ICS Apps", "Refund Reason", "Error Descr"
+        ];
+        let pHtml = "<table><thead><tr>" + payCols.map((c) => `<th>${c}</th>`).join("") + "</tr></thead><tbody>";
+        payments.forEach((p, idx) => {
+          const stInfo = formatPaymentStatus(p.status);
+          const chLabel = formatChannelId(p.channel_id);
+          const isErrBad = p.error_descr && p.error_descr.toUpperCase() !== "SUCCESS";
+          pHtml += `
+            <tr onclick="showPaymentLineItems(${idx}, this, true)">
+              <td>${escapeHtml(p.created_dt)}</td>
+              <td style="font-family:monospace;">${escapeHtml(p.trans_id)}</td>
+              <td><strong>${escapeHtml(p.order_type || "—")}</strong></td>
+              <td><span class="gl-tag">${escapeHtml(chLabel)}</span></td>
+              <td>
+                <span class="${stInfo.cls} status-hover-pill" title="${escapeHtml(stInfo.desc)}">
+                  ${escapeHtml(stInfo.code)}
+                </span>
+              </td>
+              <td><strong>${escapeHtml(p.reason_code || "—")}</strong></td>
+              <td style="font-weight:700; color:var(--success);">$${escapeHtml(p.cs_amount)}</td>
+              <td>$${escapeHtml(p.auth_amount)}</td>
+              <td>$${escapeHtml(p.due)}</td>
+              <td>$${escapeHtml(p.adjusted)}</td>
+              <td>$${escapeHtml(p.cs_tax_amount)}</td>
+              <td>$${escapeHtml(p.tax_mandatory)}</td>
+              <td>$${escapeHtml(p.tax_other)}</td>
+              <td><span class="${stInfo.cls}">${escapeHtml(stInfo.desc)}</span></td>
+              <td style="font-family:monospace;">${escapeHtml(p.merchantrefnum || "—")}</td>
+              <td class="ics-apps-cell">${escapeHtml(p.ics_applications || "—")}</td>
+              <td>${escapeHtml(p.refund_reason || "—")}</td>
+              <td style="color:${isErrBad ? "var(--danger)" : (p.error_descr ? "var(--success)" : "inherit")};">${escapeHtml(p.error_descr || "—")}</td>
+            </tr>
+          `;
+        });
+        pHtml += "</tbody></table>";
+        document.getElementById("sumPaymentsTableWrap").innerHTML = pHtml;
+
+        showPaymentLineItems(0, document.querySelector("#sumPaymentsTableWrap tbody tr"), false);
+      }
+
+      // Account-Level Enrollment Profiles + Service-Level Enrollment Records
+      let enrollHtml = "";
+
+      enrollHtml += `<div style="font-size:0.75rem; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:8px;">
+        Account Profile (${enrollProfiles.length})
+      </div>`;
+
+      if (!enrollProfiles.length) {
+        enrollHtml += `<div style="padding:10px 12px; margin-bottom:14px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border); color:var(--muted); font-size:0.8rem;">No ${escapeHtml(matchedSchema)}.TF_ENROLLMENT_PROFILE_T record.</div>`;
+      } else {
+        enrollHtml += enrollProfiles.map((ep) => `
+          <div class="offer-item" style="padding:10px 12px; margin-bottom:10px; border-left: 3px solid var(--primary);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+              <strong>${escapeHtml(ep.profile_name || "Enrollment Profile")}</strong>
+              <span class="gl-tag">Profile POID: ${escapeHtml(ep.profile_poid)}</span>
+            </div>
+            <div style="font-size:0.78rem; line-height:1.55;">
+              <div><span style="color:var(--muted);">Count / Remaining:</span> <strong>${escapeHtml(ep.count || "0")} / ${escapeHtml(ep.remaining_count || "0")}</strong></div>
+              <div><span style="color:var(--muted);">Created:</span> <strong>${escapeHtml(ep.p_created_dt || "—")}</strong></div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      enrollHtml += `<div style="font-size:0.75rem; font-weight:700; color:var(--success); text-transform:uppercase; margin:12px 0 8px 0;">
+        Service Enrollments (${svcEnrollments.length})
+      </div>`;
+
+      if (!svcEnrollments.length) {
+        enrollHtml += `<div style="padding:10px 12px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border); color:var(--muted); font-size:0.8rem;">No ${escapeHtml(matchedSchema)}.ENROLLMENT_T records.</div>`;
+      } else {
+        enrollHtml += svcEnrollments.map((se) => {
+          const seSt = formatServiceStatus(se.serv_status);
+          return `
+            <div class="offer-item" style="padding:10px 12px; border-left: 3px solid var(--success);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong>${escapeHtml(se.login || se.serv_poid || "—")}</strong>
+                <span class="${seSt.cls}">${escapeHtml(seSt.label)}</span>
+              </div>
+              <div style="font-size:0.78rem; line-height:1.55;">
+                <div><span style="color:var(--muted);">Service POID:</span> <strong>${escapeHtml(se.serv_poid || "—")}</strong> &bull; Enrollment Status: <strong>${escapeHtml(se.e_status || "—")}</strong></div>
+                <div><span style="color:var(--muted);">Vendor:</span> <strong>${escapeHtml(se.aac_vendor || "—")}</strong></div>
+                <div><span style="color:var(--muted);">Reason:</span> <strong>${escapeHtml(se.reason_code || "—")}</strong></div>
+                <div><span style="color:var(--muted);">Enrolled:</span> <strong>${escapeHtml(se.e_created_dt || "—")}</strong></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("sumEnrollmentContainer").innerHTML = enrollHtml;
+
+      // Cash Balance Wallet & MTA Log Table (TF_CASH_BALANCE_T + TF_CASH_BAL_MTA_LOG_T)
+      document.getElementById("sumCashLogCount").textContent = cashLogs.length;
+      document.getElementById("sumCashBalBadge").textContent =
+        data.cash_balance !== null && data.cash_balance !== undefined && data.cash_balance !== ""
+          ? `Current Wallet: $${data.cash_balance}`
+          : "Current Wallet: N/A";
+
+      if (!cashLogs.length) {
+        document.getElementById("sumCashLogTableWrap").innerHTML =
+          `<div style="padding:16px; color:var(--muted); font-size:0.84rem;">No ${escapeHtml(matchedSchema)}.TF_CASH_BAL_MTA_LOG_T records found for this account.</div>`;
+      } else {
+        const cbCols = [
+          "Created (Toronto)", "Quote Amount", "Current Bal", "Status",
+          "Trans ID", "Zipcode", "Geocode", "Error Msg", "Suberror Msg"
+        ];
+        let cHtml = "<table><thead><tr>" + cbCols.map((c) => `<th>${c}</th>`).join("") + "</tr></thead><tbody>";
+        cashLogs.forEach((cl) => {
+          const isOk = cl.status === "0" || cl.status === "1";
+          cHtml += `
+            <tr onclick="copyText('${escapeHtml(cl.trans_id)}', 'Cash Trans ID')">
+              <td>${escapeHtml(cl.crt || "—")}</td>
+              <td>$${escapeHtml(cl.quote_amount)}</td>
+              <td style="font-weight:700; color:var(--success);">$${escapeHtml(cl.current_bal)}</td>
+              <td><span class="${isOk && !cl.error_msg ? "pill-flag-0" : "pill-flag-1"}">${escapeHtml(cl.status || "—")}</span></td>
+              <td style="font-family:monospace;">${escapeHtml(cl.trans_id || "—")}</td>
+              <td>${escapeHtml(cl.zipcode || "—")}</td>
+              <td>${escapeHtml(cl.geocode || "—")}</td>
+              <td style="color:${cl.error_msg ? "var(--danger)" : "inherit"};">${escapeHtml(cl.error_msg || "—")}</td>
+              <td style="color:${cl.suberror_msg ? "var(--danger)" : "inherit"};">${escapeHtml(cl.suberror_msg || "—")}</td>
+            </tr>
+          `;
+        });
+        cHtml += "</tbody></table>";
+        document.getElementById("sumCashLogTableWrap").innerHTML = cHtml;
+      }
+
+      // NSA Batch Jobs Block (TF_NSA_BATCH_JOB_T)
+      document.getElementById("sumNsaCount").textContent = nsaJobs.length;
+      if (!nsaJobs.length) {
+        document.getElementById("sumNsaTableWrap").innerHTML =
+          `<div style="padding:16px; color:var(--muted); font-size:0.84rem;">No ${escapeHtml(matchedSchema)}.TF_NSA_BATCH_JOB_T records found for this account.</div>`;
+      } else {
+        const nsaCols = ["TRANS_DATE", "ACCOUNT_NO", "DESCR", "STATUS", "SOURCE", "TRACKING_ID"];
+        let nHtml = "<table><thead><tr>" + nsaCols.map((c) => `<th>${c}</th>`).join("") + "</tr></thead><tbody>";
+        nsaJobs.forEach((job) => {
+          nHtml += `
+            <tr onclick="copyText('${escapeHtml(job.tracking_id)}', 'Tracking ID')">
+              <td>${escapeHtml(job.trans_date || "—")}</td>
+              <td style="font-family:monospace;">${escapeHtml(job.account_no || "—")}</td>
+              <td>${job.descr ? `<span class="pill-warn">${escapeHtml(job.descr)}</span>` : "—"}</td>
+              <td><span class="${job.status === "0" ? "pill-flag-0" : "pill-flag-1"}">${escapeHtml(job.status)}</span></td>
+              <td><strong>${escapeHtml(job.source || "—")}</strong></td>
+              <td style="font-family:monospace;">${escapeHtml(job.tracking_id || "—")}</td>
+            </tr>
+          `;
+        });
+        nHtml += "</tbody></table>";
+        document.getElementById("sumNsaTableWrap").innerHTML = nHtml;
+      }
+
+      renderSummaryCharts(data);
+    }
+
+    function renderSummaryCharts(data) {
+      const styles = getComputedStyle(document.documentElement);
+      const primaryColor = styles.getPropertyValue("--primary").trim() || "#2563eb";
+      const successColor = styles.getPropertyValue("--success").trim() || "#059669";
+      const warnColor    = styles.getPropertyValue("--warn").trim() || "#d97706";
+      const purpleColor  = styles.getPropertyValue("--info-purple").trim() || "#7c3aed";
+      const dangerColor  = styles.getPropertyValue("--danger").trim() || "#dc2626";
+      const textColor    = styles.getPropertyValue("--text").trim() || "#0f172a";
+      const mutedColor   = styles.getPropertyValue("--muted").trim() || "#475569";
+      const borderColor  = styles.getPropertyValue("--border").trim() || "rgba(15,23,42,0.12)";
+
+      const origPayments = data.payments || [];
+      const revPayments  = origPayments.slice().reverse();
+
+      const payLabels    = revPayments.map((p) => (p.created_dt || "").split(" ")[0] || p.trans_id);
+      const csAmounts    = revPayments.map((p) => parseFloat(p.cs_amount) || 0);
+      const dueAmounts   = revPayments.map((p) => parseFloat(p.due) || 0);
+      const adjAmounts   = revPayments.map((p) => parseFloat(p.adjusted) || 0);
+      const csTaxAmts    = revPayments.map((p) => parseFloat(p.cs_tax_amount) || 0);
+      const mandTaxAmts  = revPayments.map((p) => parseFloat(p.tax_mandatory) || 0);
+      const otherTaxAmts = revPayments.map((p) => parseFloat(p.tax_other) || 0);
+
+      const amountDatasets = [
+        {
+          label: "CS Amount ($)",
+          data: csAmounts.length ? csAmounts : [0],
+          backgroundColor: primaryColor,
+          borderColor: primaryColor,
+          borderWidth: 2,
+          borderRadius: 4,
+          tension: 0.32
+        },
+        {
+          label: "Due ($)",
+          data: dueAmounts.length ? dueAmounts : [0],
+          backgroundColor: purpleColor,
+          borderColor: purpleColor,
+          borderWidth: 2,
+          borderRadius: 4,
+          tension: 0.32
+        },
+        {
+          label: "Adjusted ($)",
+          data: adjAmounts.length ? adjAmounts : [0],
+          backgroundColor: "#06b6d4",
+          borderColor: "#06b6d4",
+          borderWidth: 2,
+          borderRadius: 4,
+          tension: 0.32
+        }
+      ];
+
+      const taxDatasets = [
+        {
+          label: "CS Tax ($)",
+          data: csTaxAmts.length ? csTaxAmts : [0],
+          backgroundColor: successColor,
+          borderColor: successColor,
+          borderWidth: 2,
+          borderRadius: 4,
+          tension: 0.32
+        },
+        {
+          label: "Tax Mandatory ($)",
+          data: mandTaxAmts.length ? mandTaxAmts : [0],
+          backgroundColor: warnColor,
+          borderColor: warnColor,
+          borderWidth: 2,
+          borderRadius: 4,
+          tension: 0.32
+        },
+        {
+          label: "Tax Other ($)",
+          data: otherTaxAmts.length ? otherTaxAmts : [0],
+          backgroundColor: dangerColor,
+          borderColor: dangerColor,
+          borderWidth: 2,
+          borderRadius: 4,
+          tension: 0.32
+        }
+      ];
+
+      let activeDatasets = [];
+      if (payChartSeriesMode === "amount") {
+        activeDatasets = amountDatasets;
+      } else if (payChartSeriesMode === "tax") {
+        activeDatasets = taxDatasets;
+      } else {
+        activeDatasets = [...amountDatasets, ...taxDatasets];
+      }
+
+      if (payChartInstance) payChartInstance.destroy();
+      const payCtx = document.getElementById("sumPaymentsChart").getContext("2d");
+      payChartInstance = new Chart(payCtx, {
+        type: payChartKind,
+        data: {
+          labels: payLabels.length ? payLabels : ["No Payments"],
+          datasets: activeDatasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 600 },
+          onClick: (event, elements) => {
+            if (!elements || !elements.length || !origPayments.length) return;
+            const revIndex = elements[0].index;
+            const origIndex = origPayments.length - 1 - revIndex;
+            if (origIndex >= 0 && origIndex < origPayments.length) {
+              showPaymentLineItems(origIndex, null, true);
+              showToast(`Selected transaction ${origPayments[origIndex].trans_id}`);
+            }
+          },
+          onHover: (event, elements) => {
+            if (event.native && event.native.target) {
+              event.native.target.style.cursor = elements && elements.length ? "pointer" : "default";
+            }
+          },
+          plugins: {
+            legend: { labels: { color: textColor, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex ?? 0;
+                  const p = revPayments[idx];
+                  if (!p) return "";
+                  return [
+                    `Trans ID: ${p.trans_id} (${p.order_type || "—"})`,
+                    `Click bar to jump to line-level details`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: mutedColor }, grid: { color: borderColor } },
+            y: { ticks: { color: mutedColor }, grid: { color: borderColor } }
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       FORM SUBMIT FOR BILL NOW VALIDATION
+       ============================================================ */
+    document.getElementById("runForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const badge = document.getElementById("statusBadge");
+      const timerText = document.getElementById("timerText");
+      const resultsCard = document.getElementById("resultsCard");
+      const consoleOut = document.getElementById("consoleOutput");
+
+      btn.disabled = true;
+      badge.innerHTML = '<span class="badge badge-run"><span class="pulse-dot"></span>RUNNING VALIDATION...</span>';
+      resultsCard.classList.add("hidden");
+
+      const start = Date.now();
+      const timer = setInterval(() => {
+        timerText.textContent = `Elapsed: ${((Date.now() - start) / 1000).toFixed(1)}s`;
+      }, 200);
+
+      try {
+        const formData = new FormData(e.target);
+        const res = await fetch("/api/run", { method: "POST", body: formData });
+        const data = await res.json();
+        clearInterval(timer);
+
+        if (!data.ok) {
+          badge.innerHTML = '<span class="badge badge-fail">ERROR</span>';
+          consoleOut.textContent = data.error || "Unknown error occurred.";
+          switchWorkspace("ws-console");
+          return;
+        }
+
+        badge.innerHTML = data.exit_code === 0
+          ? '<span class="badge badge-pass">COMPLETED (EXIT 0)</span>'
+          : `<span class="badge badge-fail">FINISHED WITH ISSUES (EXIT ${data.exit_code})</span>`;
+
+        const dl = document.getElementById("downloadLinks");
+        dl.innerHTML = "";
+        if (data.csv_path) {
+          dl.innerHTML += `<a href="/api/download?file=${encodeURIComponent(data.csv_path)}">&#11015; Comparison CSV</a>`;
+        }
+        if (data.summary_path) {
+          dl.innerHTML += `<a href="/api/download?file=${encodeURIComponent(data.summary_path)}">&#11015; Summary TXT</a>`;
+        }
+
+        if (data.csv_rows && data.csv_rows.length > 1) {
+          const headers = data.csv_rows[0];
+          const rows = data.csv_rows.slice(1);
+          const acctIdx = headers.indexOf("ACCOUNT_NO");
+          const outDirEsc = escapeHtml(data.output_dir || "");
+
+          let html = "<table><thead><tr>" + headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("") + "</tr></thead><tbody>";
+          rows.forEach((r) => {
+            const acctVal = acctIdx >= 0 ? escapeHtml(r[acctIdx]) : "";
+            html += `<tr onclick="inspectAccountLogs('${acctVal}', '${outDirEsc}', this)">`;
+            r.forEach((cell, idx) => {
+              if (headers[idx] && headers[idx].endsWith("_FLAG")) {
+                const cls = cell === "1" ? "pill-flag-1" : "pill-flag-0";
+                html += `<td><span class="${cls}">${escapeHtml(cell)}</span></td>`;
+              } else {
+                html += `<td>${escapeHtml(cell)}</td>`;
+              }
+            });
+            html += "</tr>";
+          });
+          html += "</tbody></table>";
+          document.getElementById("tableContainer").innerHTML = html;
+          resultsCard.classList.remove("hidden");
+        }
+
+        consoleOut.textContent = data.log;
+        showToast("Validation completed");
+        loadDbRecords();
+      } catch (err) {
+        clearInterval(timer);
+        badge.innerHTML = '<span class="badge badge-fail">NETWORK ERROR</span>';
+        consoleOut.textContent = err.toString();
+        switchWorkspace("ws-console");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (payChartInstance) payChartInstance.resize();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("brm_gui_theme") || "daylight-porcelain";
+      applyTheme(savedTheme);
+      loadDbRecords();
+    });
+  </script>
+</body>
+</html>
